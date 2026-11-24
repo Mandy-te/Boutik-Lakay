@@ -395,7 +395,7 @@ const API = (function () {
       options: {
         captchaToken: jeton,
         data: metadonnees,
-        emailRedirectTo: pageDuSite(champs.retour || 'compte-confirme.html')
+        emailRedirectTo: pageDuSite(champs.retour || 'compte-confirme/')
       }
     });
     if (error) throw new Error(messageClair(error));
@@ -410,9 +410,14 @@ const API = (function () {
     return { confirmation: !(inscrit && inscrit.session) };
   }
 
-  // L'adresse d'une page du site, quelle que soit celle d'où l'on part.
-  function pageDuSite(fichier) {
-    return location.origin + location.pathname.replace(/[^/]*$/, '') + fichier;
+  /* L'adresse d'une page du site, quelle que soit celle d'où l'on part.
+
+     Ancrée à la racine depuis que les pages sont servies sans extension :
+     une page vit maintenant dans son dossier (/devenir-vendeur/), donc
+     construire l'adresse à partir du chemin courant donnerait
+     /devenir-vendeur/compte-confirme — qui n'existe pas. */
+  function pageDuSite(chemin) {
+    return location.origin + '/' + String(chemin || '').replace(/^\/+/, '');
   }
 
   /* Le courriel de confirmation s'est perdu, ou a expiré. Comme pour la
@@ -425,7 +430,7 @@ const API = (function () {
       type: 'signup',
       email: m,
       options: {
-        emailRedirectTo: pageDuSite(retour || 'compte-confirme.html'),
+        emailRedirectTo: pageDuSite(retour || 'compte-confirme/'),
         captchaToken: await jetonCaptcha()
       }
     });
@@ -476,7 +481,7 @@ const API = (function () {
       throw new Error('Indiquez une adresse e-mail valide.');
     }
     await sb().auth.resetPasswordForEmail(m, {
-      redirectTo: pageDuSite('nouveau-mot-de-passe.html'),
+      redirectTo: pageDuSite('nouveau-mot-de-passe/'),
       captchaToken: await jetonCaptcha()
     });
     return true;   // toujours vrai, quoi qu'il arrive

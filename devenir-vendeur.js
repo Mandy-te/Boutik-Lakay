@@ -119,7 +119,7 @@ async function creerTout() {
     tel: tel, pin: pin, nom: nom, email: mail,
     departement: departement, commune: commune,
     conditions: true,
-    retour: 'devenir-vendeur.html'    // le lien du courriel ramène ici
+    retour: 'devenir-vendeur/'    // le lien du courriel ramène ici
   });
 
   if (r && r.confirmation) {
@@ -194,7 +194,7 @@ document.addEventListener('click', async function (ev) {
   if (c.id === 'renvoyer') {
     await agir(c, 'attenteErr', function () {
       return API.renvoyerConfirmation(el('attenteMail').textContent,
-        'devenir-vendeur.html');
+        'devenir-vendeur/');
     }, function () {
       msg('attenteErr', 'Lien renvoyé. Regardez votre boîte, et vos indésirables.', 'ok');
     });
@@ -262,7 +262,7 @@ document.addEventListener('change', async function (ev) {
     // propriétaire et par l'équipe.
     const d = await OPS.documentsBoutique(b.id).catch(function () { return {}; });
     if (d.identite && d.patente) {
-      location.replace('vendeur.html'); // tout est déposé, il n'a plus rien à faire ici
+      location.replace('/vendeur/'); // tout est déposé, il n'a plus rien à faire ici
       return;
     }
     // Il manque au moins une pièce : on le remet exactement où il s'était arrêté.

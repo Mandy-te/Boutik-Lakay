@@ -39,7 +39,7 @@ const CONFIG = {
      La version que l'inscription fait accepter. C'est cette chaine
      qui est enregistree sur le profil, pas un simple « oui ».
 
-     Quand tu modifies conditions.html ou confidentialite.html sur
+     Quand tu modifies conditions/ ou confidentialite/ sur
      un point de fond, change cette date : les comptes existants
      porteront alors l'ancienne version, et on saura qui doit
      reaccepter. La laisser figee reviendrait a dire que tout le

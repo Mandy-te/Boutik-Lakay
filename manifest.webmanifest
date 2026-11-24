@@ -4,21 +4,21 @@
   "description": "Marketplace haïtienne. Achetez chez des vendeurs vérifiés, retirez votre colis au comptoir.",
   "lang": "fr",
   "dir": "ltr",
-  "start_url": ".",
-  "scope": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F6F5F2",
   "theme_color": "#1B2FA0",
   "categories": ["shopping", "business"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
   "shortcuts": [
-    { "name": "Mes commandes", "url": "./#commandes" },
-    { "name": "Boutiques", "url": "./#boutiques" }
+    { "name": "Mes commandes", "url": "/#commandes" },
+    { "name": "Boutiques", "url": "/#boutiques" }
   ]
 }

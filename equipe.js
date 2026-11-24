@@ -213,7 +213,7 @@ const EQUIPE = (function () {
         OPS.deconnexion().then(function () { location.reload(); });
         return;
       }
-      if (c.id === 'refusAutre') { location.href = 'gestion.html'; return; }
+      if (c.id === 'refusAutre') { location.href = '/gestion/'; return; }
     });
 
     document.addEventListener('keydown', function (ev) {

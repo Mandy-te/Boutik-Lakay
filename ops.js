@@ -1,7 +1,7 @@
 /* ============================================================
    Konbit Market — fonctions réservées à l'équipe
 
-   Fichier séparé exprès : il n'est chargé que par gestion.html.
+   Fichier séparé exprès : il n'est chargé que par /gestion.
    Un acheteur ne télécharge pas ce code — la data mobile coûte
    cher et il n'a rien à y faire.
 

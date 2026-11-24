@@ -6,8 +6,8 @@
    engagent de l'argent ou la confiance — un tarif, une commission,
    un règlement de vendeur, un rôle.
 
-   Le comptoir a son propre écran (agent.html) et le vendeur le
-   sien (vendeur.html). Un administrateur peut les ouvrir aussi,
+   Le comptoir a son propre écran (/agent) et le vendeur le
+   sien (/vendeur). Un administrateur peut les ouvrir aussi,
    pour voir ce qu'ils voient quand il les aide au téléphone.
    ============================================================ */
 
@@ -1500,7 +1500,7 @@ async function rendreComptes() {
       'avec son adresse e-mail et un mot de passe. Tu lui donnes ensuite le r\u00f4le ' +
       '\u00ab Agent \u00bb ci-dessous. Il se connecte alors sur cette adresse, qui m\u00e8ne ' +
       'chacun \u00e0 son \u00e9cran selon son r\u00f4le :</p>' +
-      '<div class="lienbloc num" id="lienEquipe">gestion.html</div>' +
+      '<div class="lienbloc num" id="lienEquipe">/gestion</div>' +
       '<button class="mini" id="copierLien">Copier le lien complet</button>' +
       '<div id="msg-lien"></div></div>' +
     blocEnAttente() +
@@ -1508,7 +1508,7 @@ async function rendreComptes() {
     '<div class="pile" id="listeComptes">' + listeComptes() + '</div>';
 
   const lien = el('lienEquipe');
-  if (lien) lien.textContent = location.href.replace(/[^/]*$/, '') + 'gestion.html';
+  if (lien) lien.textContent = location.origin + '/gestion/';
 }
 
 /* Les inscriptions restées en rade. Une adresse mal tapée ne se voit

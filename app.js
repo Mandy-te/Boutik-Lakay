@@ -424,7 +424,7 @@ function majBandeau() {
        être dans son espace de travail et qui commande, ou l'inverse.
        Le dire coûte une ligne et lève le doute. */
     txt.innerHTML = esc(t('roleAutre').replace('{role}', roleCourant)) +
-      ' <a href="gestion.html">' + esc(t('versEspace')) + '</a>';
+      ' <a href="/gestion/">' + esc(t('versEspace')) + '</a>';
     b.hidden = false;
   } else if (CONFIG.phase === 'pilote') {
     txt.textContent = t('payT') + ' · ' + t('zone') + ' : ' + CONFIG.zone;
@@ -586,7 +586,7 @@ async function rendreBoutiques() {
   if (!cache.boutiques.length) {
     try { const r = await API.boutiques(); cache.boutiques = r.data || []; } catch (e) {}
   }
-  const lienVendre = '<a class="ghost" href="devenir-vendeur.html" ' +
+  const lienVendre = '<a class="ghost" href="/devenir-vendeur/" ' +
     'style="display:block;text-align:center;text-decoration:none;margin-top:6px">' +
     esc(t('sellHere')) + '</a>';
   el('shopBarre').innerHTML = barreBoutiques();
@@ -1055,7 +1055,7 @@ async function rendreCompte() {
       '<div id="compteErr"></div>' +
       '<button class="cta" id="seConnecter">' + esc(t('signIn')) + '</button>' +
       '<p class="note" style="text-align:center">' +
-        '<a href="mot-de-passe-oublie.html">' + esc(t('forgot')) + '</a></p>' +
+        '<a href="/mot-de-passe-oublie/">' + esc(t('forgot')) + '</a></p>' +
       '<button class="ghost" id="versInscription">' + esc(t('newAccount')) + '</button>';
     return;
   }
@@ -1079,9 +1079,9 @@ async function rendreCompte() {
       '</div>' +
       '<label class="accord"><input type="checkbox" id="cAccord"><span>' +
         esc(t('acceptPre')) +
-        ' <a href="conditions.html" target="_blank" rel="noopener">' +
+        ' <a href="/conditions/" target="_blank" rel="noopener">' +
           esc(t('termsShort')) + '</a> ' + esc(t('acceptAnd')) +
-        ' <a href="confidentialite.html" target="_blank" rel="noopener">' +
+        ' <a href="/confidentialite/" target="_blank" rel="noopener">' +
           esc(t('privacyShort')) + '</a>.</span></label>' +
       '<div id="compteErr"></div>' +
       '<button class="cta" id="creerCompte">' + esc(t('createAccount')) + '</button>' +
@@ -1630,7 +1630,7 @@ document.addEventListener('click', function (ev) {
          qu'on traite sa propre commande. */
       const role = await API.monRole().catch(function () { return null; });
       if (role && role !== 'acheteur') {
-        location.href = 'gestion.html';
+        location.href = '/gestion/';
         return;
       }
 
@@ -1811,7 +1811,7 @@ async function assurerLib() {
   if (retour === 'recovery') {
     // Le choix d'un nouveau mot de passe a sa propre page ; on lui passe
     // le # tel quel, c'est lui qui porte le jeton.
-    location.replace('nouveau-mot-de-passe.html' + location.hash);
+    location.replace('/nouveau-mot-de-passe/' + location.hash);
     return;
   }
 

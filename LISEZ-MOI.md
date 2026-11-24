@@ -93,7 +93,7 @@ mais un appel direct à l'API passerait encore avec 6 : ce réglage est le
 plancher réel.
 
 **Authentication → URL Configuration → Redirect URLs → ajouter
-`https://konbitmarket.com/nouveau-mot-de-passe.html`.** Sans cette ligne,
+`https://konbitmarket.com/nouveau-mot-de-passe/`.** Sans cette ligne,
 Supabase refuse de renvoyer la personne sur la page où elle choisit son
 nouveau mot de passe, et le lien reçu par e-mail ne mène nulle part.
 
@@ -154,7 +154,7 @@ La seule variable est `{{ .ConfirmationURL }}`. La renommer casse tout.
 
 ### 2. Créer ton compte d'équipe
 
-L'écran de gestion (`gestion.html`) demande un vrai compte, pas une session
+L'écran de gestion (`/gestion/`) demande un vrai compte, pas une session
 anonyme. Deux étapes, une fois pour toutes.
 
 **a.** Dans Supabase : **Authentication → Users → Add user → Create new user**.
@@ -179,18 +179,18 @@ téléphone publie des fiches illisibles.
 
 ## Quatre écrans, quatre métiers
 
-Une seule adresse à retenir et à partager : **`gestion.html`**. Chacun se
+Une seule adresse à retenir et à partager : **`/gestion/`**. Chacun se
 connecte là et arrive sur l'écran de son rôle. Un administrateur voit les trois
 et peut ouvrir n'importe lequel — utile pour aider quelqu'un au téléphone en
 voyant exactement ce qu'il voit.
 
 | Écran | Pour qui | Ce qu'on y fait |
 |---|---|---|
-| `index.html` | Acheteurs | Catalogue, panier, commandes, suivi |
-| `vendeur.html` | Vendeurs | Préparer ses commandes, son stock, son argent |
-| `agent.html` | Agents | Appels, embarquement, remise au client |
-| `admin.html` | Administration | Tout le reste |
-| `devenir-vendeur.html` | Futurs vendeurs | Inscription libre, sans compte préalable |
+| `/` | Acheteurs | Catalogue, panier, commandes, suivi |
+| `/vendeur/` | Vendeurs | Préparer ses commandes, son stock, son argent |
+| `/agent/` | Agents | Appels, embarquement, remise au client |
+| `/admin/` | Administration | Tout le reste |
+| `/devenir-vendeur/` | Futurs vendeurs | Inscription libre, sans compte préalable |
 
 **Espace vendeur** — ses commandes à préparer, et deux étapes qu'il est le seul
 à pouvoir déclarer : « je prépare » et « c'est prêt ». Il ajuste ses stocks et
@@ -209,8 +209,8 @@ points de retrait et tarifs, règlements des vendeurs, comptes et rôles.
 
 ### Le lien à envoyer à un vendeur
 
-**`devenir-vendeur.html`** — par exemple
-`https://konbitmarket.com/devenir-vendeur.html`
+**`/devenir-vendeur/`** — par exemple
+`https://konbitmarket.com/devenir-vendeur/`
 
 Le vendeur s'inscrit seul depuis son téléphone : son nom, son numéro, un code
 secret à 6 chiffres, puis sa boutique et ses pièces. Rien n'est visible des
@@ -272,7 +272,7 @@ les affichages. Pas un bricolage au passage.
 Présent sur tous les champs de mot de passe du site, repéré par `data-voir`.
 Un seul gestionnaire par contexte : `app.js` pour la boutique, `equipe.js`
 pour les cinq écrans hors boutique, et un troisième dans
-`nouveau-mot-de-passe.html`, qui ne charge ni l'un ni l'autre.
+`nouveau-mot-de-passe/index.html`, qui ne charge ni l'un ni l'autre.
 
 Taper huit caractères à l'aveugle sur un clavier de téléphone est la
 première cause d'échec de connexion, et la deuxième est de croire qu'on s'est
@@ -319,7 +319,7 @@ Trop lourd de conséquences pour un seul appui sur un téléphone tenu à une ma
 
 ## Les conditions d'utilisation
 
-Deux pages publiques, `conditions.html` et `confidentialite.html`, liées
+Deux pages publiques, `/conditions/` et `/confidentialite/`, liées
 depuis le pied de page de tous les écrans publics. Elles sont écrites pour
 être lues : un encadré de résumé en tête, des titres qui accrochent au
 défilement, et une langue simple. Un texte légal que personne ne lit ne
@@ -377,6 +377,32 @@ vu.
 
 Il faut du HTTPS pour que l'installation sur l'écran d'accueil et le mode
 hors-ligne fonctionnent. GitHub Pages le fournit.
+
+### Des adresses sans `.html`
+
+Chaque page vit dans son dossier, avec un `index.html` dedans :
+`conditions/index.html` est servi à l'adresse `/conditions/`. GitHub Pages
+fait ça tout seul, sans configuration. Seule la page d'accueil reste un
+`index.html` à la racine, servi à `/`.
+
+**Les chemins des ressources sont ancrés à la racine, et ce n'est pas un
+détail de style.** Une page servie depuis `/conditions/` qui écrirait
+`href="ui.css"` ferait chercher au navigateur `/conditions/ui.css`, qui
+n'existe pas. Tout est donc en `/ui.css`, `/app.js`, `/config.js` — ça marche
+quelle que soit la profondeur. Si tu ajoutes une page un jour, crée un
+dossier et garde cette règle : c'est la seule erreur qui casse une page
+entière d'un coup.
+
+**Les liens internes portent la barre finale** (`/conditions/` et non
+`/conditions`). Sans elle, GitHub Pages répond par une redirection avant de
+servir la page : une aller-retour de plus sur chaque clic, ce qui se sent en
+4G. Et pour les liens reçus par courriel, la redirection ferait reposer le
+jeton d'authentification sur la conservation du fragment `#` — ça marche,
+mais c'est une garantie qu'on n'a pas besoin de demander.
+
+Le `pageDuSite()` d'`api.js` construit donc ses adresses depuis la racine, et
+non depuis le chemin courant : une inscription faite sur `/devenir-vendeur/`
+fabriquerait sinon `/devenir-vendeur/compte-confirme/`, qui n'existe pas.
 
 ### Le nom de domaine
 
@@ -453,9 +479,9 @@ déjà en rouge.
 | `api.js` | Tout l'accès aux données. **Ce fichier part tel quel dans l'app mobile** |
 | `config.js` | Clés Supabase, taux, phase, règles. Le seul à modifier d'habitude |
 | `payments.js` | Moyens de paiement. Un moyen = une entrée |
-| `gestion.html` | Écran de l'équipe : styles et squelette |
+| `gestion/index.html` | Écran de l'équipe : styles et squelette |
 | `gestion.js` | Comptoir, catalogue, boutiques |
-| `admin.js` | Fonctions réservées à l'équipe. **Chargé seulement par `gestion.html`** |
+| `admin.js` | Fonctions réservées à l'équipe. **Chargé seulement par `/gestion/`** |
 | `sw.js` | Cache hors-ligne et installation sur l'écran d'accueil |
 | `manifest.webmanifest` | Nom, icônes, couleurs de l'app installée |
 | `icon*.png`, `icon.svg` | Icônes |
@@ -579,7 +605,7 @@ sur une liste qui peut dater.
 
 ## Faire entrer un agent
 
-Il n'y a qu'une adresse pour toute l'équipe : **`gestion.html`**. Elle ne
+Il n'y a qu'une adresse pour toute l'équipe : **`/gestion/`**. Elle ne
 montre rien par elle-même — elle regarde le rôle du compte et renvoie chacun
 vers son écran. Un agent arrive au comptoir, un vendeur dans son espace, un
 administrateur choisit entre les trois.
@@ -590,7 +616,7 @@ La marche à suivre, dans cet ordre :
    et un code à six chiffres, comme n'importe quel acheteur ;
 2. dans l'onglet **Comptes**, tu le retrouves par son nom ou son numéro et tu
    lui donnes le rôle **Agent** ;
-3. tu lui envoies le lien `gestion.html` — le bouton « Copier le lien
+3. tu lui envoies le lien `/gestion/` — le bouton « Copier le lien
    complet » le met dans le presse-papiers, prêt pour WhatsApp.
 
 Il n'y a pas de création de compte depuis l'administration, et c'est
