@@ -17,7 +17,7 @@
 // À incrémenter à chaque mise en ligne : c'est ce numéro qui purge
 // l'ancien cache. Sans ça, un correctif reste invisible sur les
 // téléphones qui ont déjà ouvert l'app une fois.
-const VERSION = 'km-v7.0.0';
+const VERSION = 'km-v7.1.0';
 
 // Adresses ancrees a la racine : les pages sont servies sans extension,
 // chacune depuis son dossier. C'est bien « /conditions/ » avec la barre

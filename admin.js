@@ -21,7 +21,6 @@ let produitEnEdition = null;
 let boutiqueEnEdition = null;
 let ficheBoutique = null;     // boutique ouverte en fiche détaillée
 let points = [];
-let communes = [];
 let aRegler = [];
 let lesSoldes = [];
 let comptes = [];
@@ -299,7 +298,8 @@ function formBoutique(b) {
       '<input id="b-nom-' + esc(b.id) + '" value="' + esc(b.nom) + '"></div>' +
     '<div class="duo">' +
       '<div class="champ"><label for="b-com-' + esc(b.id) + '">Commune</label>' +
-        '<input id="b-com-' + esc(b.id) + '" value="' + esc(b.commune) + '"></div>' +
+        '<select id="b-com-' + esc(b.id) + '">' +
+        optionsCommunesHaiti(b.commune, []) + '</select></div>' +
       '<div class="champ"><label for="b-rep-' + esc(b.id) + '">Point de repère</label>' +
         '<input id="b-rep-' + esc(b.id) + '" value="' + esc(b.adresse_repere || '') + '"></div>' +
     '</div>' +
@@ -409,7 +409,7 @@ async function rendreBoutiques() {
           '<input id="bNom" placeholder="Kay Mirèy"></div>' +
         '<div class="duo">' +
           '<div class="champ"><label for="bCommune">Commune</label>' +
-            '<input id="bCommune" placeholder="Cap-Haïtien"></div>' +
+            '<select id="bCommune">' + optionsCommunesHaiti('', []) + '</select></div>' +
           '<div class="champ"><label for="bRepere">Point de repère</label>' +
             '<input id="bRepere" placeholder="Rue 10 J, près de…"></div>' +
         '</div>' +
@@ -520,13 +520,51 @@ async function rendreCategories() {
    Ouanaminthe. Sans ça, soit tu surfactures le local, soit
    tu perds de l'argent sur les longues distances.          */
 
+/* Toutes les communes d'Haïti, groupées par département.
+
+   Elle remplace la liste des communes où un vendeur existe déjà. Un tarif
+   se fixe AVANT qu'un vendeur s'installe, pas après : n'offrir que les
+   communes déjà peuplées obligeait à tarifer en réaction. Et quand cette
+   liste était vide — deux boutiques au Cap, toutes deux déjà tarifées —
+   le champ retombait en saisie libre, ce qui ramenait exactement les
+   fautes de frappe que cle_lieu() a dû rattraper en base.
+
+   `exclure` retire les communes qui ont déjà un tarif sur ce point.
+   `choisie` reste toujours proposée, même exclue : sinon un menu
+   afficherait autre chose que la valeur enregistrée, et la changerait
+   au premier enregistrement sans que personne l'ait demandé. */
+function optionsCommunesHaiti(choisie, exclure) {
+  const hors = (exclure || []).map(cleLieu);
+  const k = cleLieu(choisie);
+  let html = choisie ? '' : '<option value="">— choisir —</option>';
+  let connue = false;
+  DEPARTEMENTS.forEach(function (d) {
+    const liste = communesDe(d).filter(function (c) {
+      return cleLieu(c) === k || hors.indexOf(cleLieu(c)) === -1;
+    });
+    if (!liste.length) return;
+    html += '<optgroup label="' + esc(d) + '">' +
+      liste.map(function (c) {
+        const sel = cleLieu(c) === k;
+        if (sel) connue = true;
+        return '<option value="' + esc(c) + '"' + (sel ? ' selected' : '') +
+          '>' + esc(c) + '</option>';
+      }).join('') + '</optgroup>';
+  });
+  /* Une commune enregistrée que la liste officielle ne connaît pas — une
+     faute de frappe d'avant, par exemple. On la garde visible et
+     sélectionnée plutôt que de la remplacer en douce. */
+  if (choisie && !connue) {
+    html = '<option value="' + esc(choisie) + '" selected>' +
+      esc(choisie) + ' (hors liste)</option>' + html;
+  }
+  return html;
+}
+
 function cartePoint(p) {
   const tarifs = (p.tarifs || []).slice()
     .sort(function (a, b) { return a.commune_origine.localeCompare(b.commune_origine); });
-  const dejaFixees = tarifs.map(function (t) { return t.commune_origine.toLowerCase(); });
-  const restantes = communes.filter(function (c) {
-    return dejaFixees.indexOf(c.toLowerCase()) === -1;
-  });
+  const dejaFixees = tarifs.map(function (t) { return t.commune_origine; });
 
   return '<div class="bloc">' +
     '<div class="titreligne"><h2>' + esc(p.nom) + '</h2>' +
@@ -558,7 +596,8 @@ function cartePoint(p) {
     (tarifs.length ? tarifs.map(function (t) {
       return '<div class="vrow">' +
         '<div class="champ lib"><label>Depuis</label>' +
-          '<input value="' + esc(t.commune_origine) + '" data-tcom="' + esc(t.id) + '"></div>' +
+          '<select data-tcom="' + esc(t.id) + '">' +
+          optionsCommunesHaiti(t.commune_origine, dejaFixees) + '</select></div>' +
         '<div class="champ"><label>Tarif (HTG)</label>' +
           '<input inputmode="decimal" value="' + esc(enGourdes(t.frais)) +
           '" data-tfrais="' + esc(t.id) + '"></div>' +
@@ -568,13 +607,8 @@ function cartePoint(p) {
 
     '<div class="vrow">' +
       '<div class="champ lib"><label>Nouvelle commune d\u2019origine</label>' +
-        (restantes.length
-          ? '<select id="nt-com-' + esc(p.id) + '">' +
-            restantes.map(function (c) {
-              return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
-            }).join('') + '</select>'
-          : '<input id="nt-com-' + esc(p.id) + '" placeholder="Nom de la commune">') +
-      '</div>' +
+        '<select id="nt-com-' + esc(p.id) + '">' +
+        optionsCommunesHaiti('', dejaFixees) + '</select></div>' +
       '<div class="champ"><label>Tarif (HTG)</label>' +
         '<input id="nt-frais-' + esc(p.id) + '" inputmode="decimal" placeholder="' +
         esc(enGourdes(p.frais)) + '"></div>' +
@@ -1628,13 +1662,12 @@ async function rechargerBase() {
     OPS.plans().catch(function () { return []; }),
     OPS.toutesCategories().catch(function () { return []; }),
     OPS.tousPoints().catch(function () { return []; }),
-    OPS.communesVendeurs().catch(function () { return []; }),
     OPS.profilsParRole(null).catch(function () { return []; }),
     OPS.tousDocuments().catch(function () { return {}; }),
     OPS.comptesEquipeFaibles().catch(function () { return {}; })
   ]);
   boutiques = r[0]; lesPlans = r[1]; categories = r[2]; points = r[3];
-  communes = r[4]; comptes = r[5]; documents = r[6]; faibles = r[7];
+  comptes = r[4]; documents = r[5]; faibles = r[6];
 }
 
 /* ---------- Événements propres à l'administration --------- */

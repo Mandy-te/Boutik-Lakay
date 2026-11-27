@@ -305,6 +305,30 @@ champ fermerait le clavier à chaque frappe, ce qui rend la recherche
 inutilisable sur mobile. C'est la même règle que dans l'administration, et
 c'est le genre de détail qu'une « simplification » casse sans s'en apercevoir.
 
+### Une commune ne se tape jamais
+
+Partout où l'administration demande une commune — la fiche d'une boutique,
+sa création, les tarifs par commune d'origine — c'est un menu, jamais un
+champ libre. `optionsCommunesHaiti()` dans `admin.js` le construit à partir
+de `haiti.js` : les 142 communes, groupées par département.
+
+Ce n'est pas du confort. Une commune mal tapée sur une boutique mal-facture
+**chaque** commande qui en part, et c'est précisément ce genre de saisie qui
+a obligé à écrire `cle_lieu()` pour rattraper les accents en base. Le menu
+supprime la classe d'erreur au lieu de la corriger après coup.
+
+Deux détails qui ont l'air anodins et ne le sont pas :
+
+- **La liste vient de `haiti.js`, pas des communes où un vendeur existe
+  déjà.** Un tarif se fixe avant qu'un vendeur s'installe. L'ancienne
+  version n'offrait que les communes déjà peuplées, et quand il n'en
+  restait aucune — deux boutiques au Cap, toutes deux tarifées — le champ
+  retombait en saisie libre. Le repli était pire que l'absence de menu.
+- **Une valeur enregistrée hors liste est gardée et marquée « hors liste »,
+  pas remplacée.** Sans ça, un menu afficherait sa première option à la
+  place de ce qui est en base, et l'écraserait au premier enregistrement
+  sans que personne l'ait demandé.
+
 ### Deux refus volontaires
 
 **Publier exige au moins une photo et du stock.** Le bouton refuse sinon. Une
