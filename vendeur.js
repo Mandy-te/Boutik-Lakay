@@ -227,7 +227,9 @@ function blocMedias(p) {
         accept: 'image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm',
         multiple: true, bouton: 'Choisir', vide: 'Photos ou vidéo',
         data: 'data-photo="' + esc(p.id) + '"'
-      }) + '<div class="progres" id="prog-' + esc(p.id) + '"></div>');
+      }) + '<div class="progres" id="prog-' + esc(p.id) + '"></div>') +
+    // La vidéo de statut se fait même sur une fiche figée : elle ne touche pas à l'article.
+    '<a class="ghost studioLien" href="/studio/?produit=' + encodeURIComponent(p.id) + '">Studio : enlever le fond, faire une vidéo</a>';
 }
 
 /* Ce qu'un vendeur peut toucher, et quand :

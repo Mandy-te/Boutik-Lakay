@@ -196,6 +196,7 @@ function carteProduit(p) {
       data: 'data-photo="' + esc(p.id) + '"'
     }) +
     '<div class="progres" id="prog-' + esc(p.id) + '"></div>' +
+    '<a class="ghost studioLien" href="/studio/?produit=' + encodeURIComponent(p.id) + '">Studio : enlever le fond, faire une vidéo</a>' +
 
     blocVariantes(p) +
 

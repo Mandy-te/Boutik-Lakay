@@ -17,7 +17,16 @@
 // À incrémenter à chaque mise en ligne : c'est ce numéro qui purge
 // l'ancien cache. Sans ça, un correctif reste invisible sur les
 // téléphones qui ont déjà ouvert l'app une fois.
-const VERSION = 'km-v8.0.0';
+const VERSION = 'km-v8.1.0';
+
+// Le studio photo pèse ~15 Mo (modèle de détourage + moteur de calcul).
+// Il vit dans son propre cache, que les mises en ligne NE purgent PAS :
+// un vendeur ne doit le payer en data qu'une seule fois. À changer
+// seulement si le modèle ou la version du moteur change.
+const LOURDS = 'km-studio-1';
+function estLourd(url) {
+  return url.pathname === '/studio/u2netp.onnx' || url.pathname.indexOf('onnxruntime-web') !== -1;
+}
 
 // Adresses ancrees a la racine : les pages sont servies sans extension,
 // chacune depuis son dossier. C'est bien « /conditions/ » avec la barre
@@ -64,7 +73,7 @@ self.addEventListener('activate', function (ev) {
   ev.waitUntil(
     caches.keys().then(function (cles) {
       return Promise.all(cles.map(function (k) {
-        return k === VERSION ? null : caches.delete(k);
+        return k === VERSION || k === LOURDS ? null : caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -80,6 +89,20 @@ self.addEventListener('fetch', function (ev) {
   // Supabase, et tout ce qui porte des données : jamais de cache ici.
   if (url.hostname.indexOf('supabase') !== -1) return;
 
+  // Studio : cache-first dans le cache qui survit aux mises en ligne.
+  if (estLourd(url)) {
+    ev.respondWith(
+      caches.open(LOURDS).then(function (c) {
+        return c.match(req).then(function (hit) {
+          return hit || fetch(req).then(function (rep) {
+            if (rep && rep.status === 200) c.put(req, rep.clone());
+            return rep;
+          });
+        });
+      })
+    );
+    return;
+  }
   // Polices et librairie : cache-first, elles ne changent pas.
   if (url.hostname.indexOf('fonts.g') !== -1 || url.hostname.indexOf('jsdelivr') !== -1) {
     ev.respondWith(
