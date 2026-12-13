@@ -295,6 +295,278 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
   padding:9px 11px;border-radius:9px;cursor:pointer}
 .voirmdp:hover{color:var(--brand)}
 .voirmdp:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ============================================================
+   Habillage « marché » (v8)
+   L'app doit dire « marché » au premier coup d'œil, sans texte :
+   auvents rayés, motif d'objets du marché, photos d'étals. Les
+   écrans pratiques (panier, paramètres) restent sobres : là, on lit.
+   ============================================================ */
+:root{--head:#1B2FA0;--head2:#2C41B8;--sun:#FFC531;--wood:#8A4B2A;--wood2:#6E3A1F;--soft:#EEEDE8}
+:root[data-theme="dark"]{--head:#141C66;--head2:#22308F;--soft:#22262F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--head:#141C66;--head2:#22308F;--soft:#22262F}}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body[data-vue="product"]{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body[data-vue="cart"]{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body[data-vue="product"] .pied,body[data-vue="cart"] .pied,body[data-vue="code"] .pied,
+body[data-vue="order"] .pied,body[data-vue="done"] .pied,body[data-vue="lieu"] .pied{display:none}
+.motif{background-image:url(/img/motif-marche.svg);background-size:160px 160px}
+.rond{width:44px;height:44px;flex:none;border-radius:22px;border:0;background:var(--surface);color:var(--ink);
+  display:grid;place-items:center;padding:0;position:relative}
+.rond svg{width:22px;height:22px}
+.rond.bleu{background:var(--head2);color:#fff}
+.rond.flottant{position:absolute;top:14px;z-index:3;background:#fff;color:#14161C;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.rond.gauche{left:16px}.rond.droite{right:16px}
+
+/* En-tête de l'accueil : un auvent bleu, son motif, sa frange */
+.tete{position:relative;z-index:5}
+.tetefond{background-color:var(--head);color:#fff;padding:10px 0 12px}
+.tetebar{display:flex;align-items:center;gap:10px;padding-block:2px 10px}
+.lieuBtn{flex:1;min-width:0;min-height:44px;background:none;border:0;padding:0;color:#fff;text-align:left;
+  display:flex;flex-direction:column;justify-content:center}
+.lieuSur{font-size:12px;color:#C9D0FF}
+.lieuNom{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cherche{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 14px;height:48px}
+.cherche svg{width:20px;height:20px;color:#5B6070;flex:none}
+.cherche input{border:0;outline:none;background:transparent;font:inherit;font-size:15px;color:#14161C;flex:1;min-width:0;height:100%}
+.frange{display:block;width:100%;height:22px}
+.tete .clocheBtn{border:0;background:var(--head2);color:#fff;width:44px;height:44px;border-radius:22px;padding:0}
+.tete .clocheBtn svg{width:21px;height:21px}
+
+/* Barre de titre des autres écrans */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.topbarrow{display:flex;align-items:center;gap:10px;padding-block:12px 8px}
+.topbar h1{font-size:23px;line-height:1.15;min-width:0}
+#view-cart>.sechead:first-child,#view-orders>.sechead:first-child,#view-shops>.sechead:first-child,
+#view-compte>.sechead:first-child,#view-messages>.sechead:first-child,#view-done .sechead:first-child{display:none}
+
+/* Accueil */
+.colisPret{display:flex;align-items:center;gap:12px;background:var(--sun);color:#14161C;border-radius:20px;
+  padding:12px 14px;margin-top:12px;width:100%;border:0;text-align:left}
+.colisPret svg{width:32px;height:32px;flex:none}
+.colisPret b{font-family:var(--display);font-weight:400;font-size:15px;display:block}
+.colisPret small{font-size:12.5px}
+.colisPret .go{margin-left:auto;background:#14161C;color:#fff;border-radius:999px;padding:9px 13px;font-size:12.5px;font-weight:700;flex:none}
+.banniere{position:relative;margin-top:12px}
+.banrail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.banrail::-webkit-scrollbar{display:none}
+.banrail img{flex:none;width:100%;aspect-ratio:716/300;object-fit:cover;border-radius:20px;scroll-snap-align:start;display:block;background:var(--head)}
+.points{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.points span{height:6px;width:6px;border-radius:3px;background:#fff;opacity:.55;transition:width .2s}
+.points span.on{width:18px;opacity:1}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:14px 2px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:74px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;color:var(--ink)}
+.cat .vign{width:62px;height:62px;border-radius:20px;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 3px transparent;transition:box-shadow .15s}
+.cat .vign img{width:100%;height:100%;object-fit:cover;display:block}
+.cat .vign svg{width:30px;height:30px}
+.cat[aria-pressed="true"] .vign{box-shadow:0 0 0 3px var(--brand)}
+.cat span:last-child{max-width:100%;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.champ select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 13px;font:inherit;min-height:46px}
+.card{border:0;border-radius:20px}
+.cbody{padding:9px 12px 12px}
+
+/* Boutique : la photo de l'étal, un comptoir en bois */
+.shophero{position:relative;height:250px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:#9E0C25}
+.shophero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.shophero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,10,0) 22%,rgba(20,8,10,.62) 52%,rgba(20,8,10,.92) 100%)}
+.shophero .wrap{width:100%;position:relative;display:flex;flex-direction:column;gap:14px;padding-bottom:18px}
+.shopid{display:flex;align-items:center;gap:14px}
+.shopid h1{font-size:24px;line-height:1.1}
+.shopid small{font-size:13.5px}
+.avatar.grand{width:68px;height:68px;border-radius:22px;background:var(--sun);color:#14161C;font-size:24px}
+.partage{min-height:48px;border-radius:999px;border:0;background:#fff;color:#14161C;font-weight:700;font-size:14.5px;width:100%}
+.bois{height:14px;background:var(--wood);border-top:4px solid var(--wood2)}
+
+/* Fiche produit : galerie */
+.galerie{position:relative;background:var(--soft)}
+.galrail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(56vh,430px);min-height:300px}
+.galrail::-webkit-scrollbar{display:none}
+.galrail button{flex:none;width:100%;height:100%;border:0;padding:0;background:none;scroll-snap-align:start;cursor:zoom-in;display:grid;place-items:center}
+.galrail img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.galrail .vide{display:grid;place-items:center;width:100%;height:100%}
+.galrail .vide svg{width:34%;height:34%;opacity:.5}
+.galcompte{position:absolute;right:16px;bottom:40px;background:rgba(20,22,28,.75);color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.fiche{position:relative;margin-top:-26px;background:var(--bg);border-radius:26px 26px 0 0;padding-top:16px}
+.fiche .pwrap{padding-top:0}
+.vignettes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.vignettes button{width:56px;height:56px;flex:none;padding:0;border-radius:14px;overflow:hidden;border:2.5px solid var(--line);background:var(--soft)}
+.vignettes button[aria-pressed="true"]{border-color:var(--ink)}
+.vignettes img{width:100%;height:100%;object-fit:cover;display:block}
+.vendeurRow{display:flex;align-items:center;gap:12px;min-height:52px;background:none;border:0;padding:0;text-align:left;width:100%;color:var(--ink)}
+.vendeurRow .avatar{background:var(--brand);color:var(--brand-ink);border-radius:16px}
+.visionneuse{position:fixed;inset:0;z-index:60;background:#0B0C10;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.vishaut{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.viscorps{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.viscorps img{max-width:100%;max-height:100%;object-fit:contain}
+.visfl{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:24px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.visfl svg{width:22px;height:22px}.visfl.g{left:12px}.visfl.d{right:12px}
+.rond.sombre{background:#2A2D36;color:#fff}
+
+/* Barre d'action fixe (fiche, panier) */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:26;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.actrow{display:flex;gap:10px;align-items:center}
+.actionbar .cta{border-radius:999px;min-height:54px;font-family:var(--display);font-weight:400;font-size:16px;flex:1}
+.rond.jaune{background:var(--sun);color:#14161C;width:54px;height:54px;border-radius:27px}
+.cta{border-radius:999px}
+.ghost{border-radius:999px}
+
+/* Panier à cocher */
+.groupe{background:var(--surface);border-radius:22px;overflow:hidden}
+.grtete{display:flex;align-items:center;gap:4px;padding:4px 14px 4px 4px;background:var(--soft)}
+.grtete.actif{background:var(--sun);color:#14161C}
+.grtete b{font-family:var(--display);font-weight:400;font-size:14px;display:block}
+.grtete small{font-size:12px}
+.grfrais{margin-left:auto;font-size:12.5px;font-weight:700;flex:none}
+.cligne{display:flex;gap:6px;align-items:center;padding:8px 10px 8px 4px;border-top:1px solid var(--line)}
+.case{width:44px;height:44px;flex:none;border:0;background:none;padding:0;display:grid;place-items:center;color:inherit}
+.case i{width:24px;height:24px;border-radius:8px;border:2px solid #8A8F9C;display:grid;place-items:center;background:var(--surface)}
+.case[aria-checked="true"] i,.case[aria-checked="mixed"] i{background:var(--brand);border-color:var(--brand)}
+.case[aria-checked="true"] i::after{content:"";width:6px;height:11px;border:solid var(--brand-ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.case[aria-checked="mixed"] i::after{content:"";width:11px;height:3px;border-radius:2px;background:var(--brand-ink)}
+.cligne .lthumb{width:60px;height:60px;border-radius:14px}
+.cligne .lmeta{padding-left:4px}
+.pas{display:flex;align-items:center;flex:none}
+.pas button{width:40px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--ink)}
+.pas button span{width:30px;height:30px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:700}
+.pas .num{min-width:20px;text-align:center;font-weight:700}
+.toutbtn{min-height:44px;border:0;background:none;padding:0 4px 0 0;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.totalbar{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end}
+.totalbar small{font-size:12px;color:var(--ink-soft)}
+.totalbar b{font-family:var(--display);font-weight:400;font-size:21px}
+.cartbar{display:flex;flex-direction:column;gap:6px}
+
+/* Mon code */
+body[data-vue="code"]{background-color:var(--head);background-image:url(/img/motif-marche.svg);background-size:160px 160px}
+body[data-vue="code"] .topbar{background:transparent;color:#fff}
+body[data-vue="code"] .topbar .rond{background:var(--head2);color:#fff}
+.ticket{background:var(--surface);color:var(--ink);border-radius:26px;margin-top:10px}
+.tickhaut{padding:20px 18px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.tickref{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.03em}
+.ticketcode{font-family:var(--display);font-size:52px;letter-spacing:.06em;color:var(--brand);line-height:1.1}
+.tickhaut p{margin:0;font-size:13px;color:var(--ink-soft)}
+.tickcoupe{display:flex;align-items:center}
+.tickcoupe::before,.tickcoupe::after{content:"";width:14px;height:28px;background:var(--head)}
+.tickcoupe::before{border-radius:0 14px 14px 0}.tickcoupe::after{border-radius:14px 0 0 14px}
+.tickcoupe span{flex:1;border-top:2px dashed var(--line);margin:0 8px}
+.tickbas{padding:12px 18px 18px;display:flex;justify-content:space-between;gap:12px}
+.tickbas small{display:block;font-size:12px;color:var(--ink-soft)}
+.tickbas b{font-family:var(--display);font-weight:400;font-size:19px}
+.trajet{background:var(--head2);color:#fff;border-radius:20px;padding:14px 16px;margin-top:10px}
+.trajet b{font-size:14px}
+.trajet .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:11.5px;margin-top:10px}
+.trajet .seg span{display:flex;flex-direction:column;gap:7px;color:#D9DEFF}
+.trajet .seg span::before{content:"";height:7px;border-radius:4px;background:#6374D0}
+.trajet .seg span.ok{color:#fff}.trajet .seg span.ok::before{background:var(--sun)}
+.comptoirInfo{color:#fff;text-align:center;margin-top:16px;display:flex;flex-direction:column;gap:2px}
+.comptoirInfo small{color:#D9DEFF}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.duo a,.duo button{min-height:52px;border-radius:999px;display:grid;place-items:center;font-weight:700;text-decoration:none;font-size:15px}
+.duo .clair{border:2px solid #fff;color:#fff;background:none}
+.duo .plein{background:var(--sun);color:#14161C;border:0}
+.blancvide{color:#fff;text-align:center;padding:50px 10px}
+.blancvide .ghost{margin-top:14px}
+
+/* Moi */
+.moihaut{background-color:var(--head);color:#fff;padding:18px 0 16px}
+.moiid{display:flex;align-items:center;gap:12px}
+.moiid .qui{display:flex;align-items:center;gap:14px;flex:1;min-width:0;background:none;border:0;padding:0;color:#fff;text-align:left}
+.moiav{width:64px;height:64px;border-radius:32px;background:var(--sun);color:#14161C;display:grid;place-items:center;font-family:var(--display);font-size:22px;flex:none}
+.moiid b{font-family:var(--display);font-weight:400;font-size:20px;display:block;line-height:1.15}
+.moiid small{font-size:13px;color:#D9DEFF}
+.moiboutons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.moiboutons button{min-height:46px;border-radius:999px;font-weight:700;border:0}
+.moiboutons .b1{background:var(--sun);color:#14161C}.moiboutons .b2{background:var(--head2);color:#fff}
+.carte{background:var(--surface);border-radius:22px;overflow:hidden;margin-top:14px}
+.cartetete{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 0}
+.cartetete h2{font-size:17px}
+.cartetete button{background:none;border:0;color:var(--brand);font-weight:700;font-size:13px;min-height:44px}
+.etats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 10px 16px}
+.etats button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink)}
+.etats .ic{position:relative;width:48px;height:48px;border-radius:16px;display:grid;place-items:center}
+.etats .ic svg{width:24px;height:24px}
+.etats .ic em{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:#fff;font-size:11px;font-weight:700;font-style:normal;display:grid;place-items:center;padding:0 5px}
+.e1{background:#FFF0C2;color:#8A5A00}.e2{background:#E4E8FB;color:#1B2FA0}.e3{background:#DCF0E4;color:#14663C}.e4{background:var(--soft);color:var(--ink-soft)}
+.liste .ligne{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:0 14px;background:none;border:0;border-top:1px solid var(--line);text-align:left;color:var(--ink);text-decoration:none;font-size:15px}
+.liste .ligne:first-child{border-top:0}
+.ligne .ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ligne .ico svg{width:20px;height:20px}
+.ligne .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ligne .txt small{font-size:12.5px;color:var(--ink-soft)}
+.ligne .val{font-size:13px;color:var(--ink-soft);flex:none}
+.ligne .chev{width:18px;height:18px;color:var(--ink-soft);flex:none}
+.vendre{display:flex;align-items:center;gap:12px;background:var(--hot);color:#fff;border-radius:22px;padding:16px;margin-top:14px;text-decoration:none}
+.vendre b{font-family:var(--display);font-weight:400;font-size:15px;display:block}
+.vendre small{font-size:12.5px;color:#FFE1E5}
+.vendre .ico{width:46px;height:46px;border-radius:16px;background:#fff;color:var(--hot);display:grid;place-items:center;flex:none}
+.vendre .ico svg{width:24px;height:24px}
+.sect{margin:18px 4px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.seg2{display:flex;background:var(--soft);border-radius:999px;padding:3px;flex:none}
+.seg2 button{border:0;border-radius:999px;min-height:40px;padding:0 12px;font-size:13px;font-weight:700;background:transparent;color:var(--ink-soft)}
+.seg2 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.inter{width:64px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center;flex:none}
+.inter i{position:relative;display:block;width:52px;height:32px;border-radius:16px;background:#8A8F9C;transition:background .15s}
+.inter i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s}
+.inter[aria-checked="true"] i{background:var(--brand)}
+.inter[aria-checked="true"] i::after{left:24px}
+.versionTxt{text-align:center;font-size:12px;color:var(--ink-soft);margin:14px 0 6px}
+.danger{color:var(--hot)}
+
+/* Où recevoir mes colis */
+.radio{width:100%;display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 14px;border-radius:20px;background:var(--surface);
+  border:2px solid var(--surface);text-align:left;color:var(--ink)}
+.radio[aria-pressed="true"]{border-color:var(--brand)}
+.radio .rdot{width:22px;height:22px;border-radius:11px;border:2px solid #8A8F9C;display:grid;place-items:center;flex:none}
+.radio[aria-pressed="true"] .rdot{border-color:var(--brand)}
+.radio[aria-pressed="true"] .rdot::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--brand)}
+.radio .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.radio .txt b{font-size:15px}.radio .txt small{font-size:13px;color:var(--ink-soft)}
+.tag{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;flex:none}
+.jaunebox{display:flex;gap:10px;background:#FFF0C2;color:#14161C;border-radius:18px;padding:13px 14px;font-size:13px;line-height:1.45}
+.jaunebox svg{width:22px;height:22px;flex:none}
+.radios{display:flex;flex-direction:column;gap:10px}
+
+/* Bienvenue */
+.bienvenue{position:fixed;inset:0;z-index:70;background:var(--head);color:#fff;overflow-y:auto}
+.bvphoto{position:relative;height:290px;border-radius:0 0 28px 28px;overflow:hidden;background:var(--head2)}
+.bvphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.bvphoto .scrimHaut{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(10,14,40,.72),rgba(10,14,40,0))}
+.bvbarre{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bvmarque{font-family:var(--display);font-size:17px}.bvmarque em{font-style:normal;color:var(--sun)}
+.bvlang{display:flex;background:var(--head2);border-radius:999px;padding:4px}
+.bvlang button{border:0;border-radius:999px;min-height:36px;padding:0 14px;font-size:13px;font-weight:700;background:transparent;color:#fff}
+.bvlang button[aria-pressed="true"]{background:#fff;color:#14161C}
+.bvcorps{display:flex;flex-direction:column;gap:12px;padding-top:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.bvcorps h1{font-size:30px;line-height:1.1}
+.bvcorps p{margin:0;color:#D9DEFF;font-size:15px}
+.bvcorps .radio{background:var(--head2);border-color:var(--head2);color:#fff;min-height:58px}
+.bvcorps .radio .txt small{color:#D9DEFF}
+.bvcorps .radio[aria-pressed="true"]{background:#fff;border-color:#fff;color:#14161C}
+.bvcorps .radio[aria-pressed="true"] .txt small{color:#5B6070}
+.bvcorps .radio .rdot{border-color:#D9DEFF}
+.bvcorps .radio[aria-pressed="true"] .rdot{border-color:var(--head)}
+.bvcorps .radio[aria-pressed="true"] .rdot::after{background:var(--head)}
+.bvgo{min-height:56px;border-radius:999px;border:0;background:var(--sun);color:#14161C;font-family:var(--display);font-size:16px;margin-top:6px}
+
+/* Commandes */
+.chipsCmd{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
+.chipsCmd::-webkit-scrollbar{display:none}
+.chipsCmd .chip{min-height:42px;font-size:14px;padding:0 16px}
+.orow{border:0;border-radius:20px}
+
+/* Barre du bas : cinq onglets, « Mon code » au centre */
+body>nav{border-top:1px solid var(--line)}
+.nrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.nitem{font-size:11px;font-weight:700;padding:7px 2px 9px;min-height:56px;justify-content:center}
+.nitem svg{width:23px;height:23px}
+.nitem.centre{margin-top:-24px;color:var(--ink)}
+.nitem.centre .rondcode{width:58px;height:58px;border-radius:29px;background:var(--hot);border:4px solid var(--bg);display:grid;place-items:center;color:#fff}
+.nitem.centre .rondcode svg{width:25px;height:25px}
+.nitem.centre[aria-current="page"]{color:var(--hot)}
+.cartcount{top:4px}
+body[data-vue="product"]>nav,body[data-vue="cart"]>nav{display:none}
 </style>
 </head>
 <body>
@@ -310,24 +582,44 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 3.2.8 4.8 1.7 5.8.4.4.1 1.2-.5 1.2H5.3c-.6 0-.9-.8-.5-1.2.9-1 1.7-2.6 1.7-5.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <defs><pattern id="auvent" width="52" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h26v9a13 13 0 0 1-26 0z" style="fill:var(--head)"/><path d="M26 0h26v9a13 13 0 0 1-26 0z" fill="#FFC531"/></pattern></defs>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 19h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 12.5l2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.5-.6-3-1.6M12 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 19v-3M10 19v-7M15 19V9M20 19V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
-<header>
-  <div class="wrap hbar">
-    <button class="mark" id="markBtn">Konbit <em>Market</em></button>
-    <span class="spacer"></span>
-    <button class="clocheBtn" id="clocheBtn" aria-label="Mes messages" hidden>
-      <svg><use href="#i-bell"/></svg><span class="pastille" id="nonLus" hidden>0</span>
-    </button>
-    <button class="compteBtn" id="compteBtn" aria-label="Mon compte">
-      <svg><use href="#i-user"/></svg><span id="compteEtat"></span>
-    </button>
-    <div class="lang" role="group" aria-label="Langue">
-      <button id="lgFr" aria-pressed="true">FR</button>
-      <button id="lgHt" aria-pressed="false">KR</button>
+<header class="tete" id="tete">
+  <div class="tetefond motif">
+    <div class="wrap tetebar">
+      <button class="lieuBtn" id="lieuBtn" data-go="lieu"><span class="lieuSur" id="lieuSur"></span><span class="lieuNom" id="lieuNom"></span></button>
+      <button class="clocheBtn" id="clocheBtn" aria-label="Mes messages" hidden>
+        <svg><use href="#i-bell"/></svg><span class="pastille" id="nonLus" hidden>0</span>
+      </button>
     </div>
+    <div class="wrap"><label class="cherche"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off"></label></div>
   </div>
+  <svg class="frange" aria-hidden="true"><rect width="100%" height="22" fill="url(#auvent)"/></svg>
 </header>
+
+<div class="topbar" id="topbar" hidden>
+  <div class="wrap topbarrow"><button class="rond" id="retourBtn" data-retour><svg><use href="#i-back"/></svg></button><h1 id="topTitre"></h1></div>
+</div>
 
 <div class="bandeau" id="bandeau" hidden>
   <div class="wrap bandrow" id="bandTxt"></div>
@@ -335,10 +627,9 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
 
 <main>
   <section id="view-home" class="wrap">
-    <div class="search">
-      <input id="q" type="search" autocomplete="off">
-    </div>
-    <div class="rail" id="rail"></div>
+    <div id="colisPret"></div>
+    <div class="banniere" id="banniere"></div>
+    <div class="cats" id="rail"></div>
     <div id="boostWrap" hidden>
       <div class="sechead"><h2 id="boostTitle"></h2></div>
       <div class="grid" id="boostGrid"></div>
@@ -355,15 +646,17 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
     <div id="shopVendre"></div>
   </section>
 
-  <section id="view-shop" class="wrap" hidden>
-    <button class="back" id="shopBack"></button>
+  <section id="view-shop" hidden>
     <div id="shopHead"></div>
-    <div class="grid" id="shopGrid"></div>
+    <div class="wrap">
+      <div class="sechead"><h2 id="shopStock"></h2></div>
+      <div class="grid" id="shopGrid"></div>
+    </div>
   </section>
 
-  <section id="view-product" class="wrap" hidden>
-    <button class="back" id="prodBack"></button>
-    <div class="pwrap" id="prod"></div>
+  <section id="view-product" hidden>
+    <div id="prodGalerie"></div>
+    <div class="wrap fiche"><div class="pwrap" id="prod"></div></div>
   </section>
 
   <section id="view-cart" class="wrap" hidden>
@@ -388,15 +681,23 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
 
   <section id="view-orders" class="wrap" hidden>
     <div class="sechead"><h2 id="ordersTitle"></h2></div>
-    <p class="note" id="ordersNote"></p>
+    <div class="chipsCmd" id="chipsCmd"></div>
+    <p class="note" id="ordersNote" hidden></p>
     <div class="shoplist" id="orderList"></div>
   </section>
 
   <section id="view-order" class="wrap" hidden>
-    <button class="back" id="orderBack"></button>
     <div class="pwrap" id="order"></div>
   </section>
+  <section id="view-code" class="wrap" hidden><div id="codeCorps"></div></section>
+  <section id="view-moi" hidden><div id="moiCorps"></div></section>
+  <section id="view-params" class="wrap" hidden><div id="paramsCorps"></div></section>
+  <section id="view-lieu" class="wrap" hidden><div id="lieuCorps"></div></section>
 </main>
+
+<div class="actionbar" id="actionbar" hidden><div class="wrap" id="actionCorps"></div></div>
+<div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" hidden></div>
+<div class="bienvenue" id="bienvenue" hidden></div>
 
 <footer class="pied">
   <div class="wrap">
@@ -410,12 +711,13 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
   </div>
 </footer>
 
-<nav>
+<nav aria-label="Navigation principale">
   <div class="wrap nrow">
     <button class="nitem" data-go="home" aria-current="page"><svg><use href="#i-home"/></svg><span data-nav="home"></span></button>
     <button class="nitem" data-go="shops"><svg><use href="#i-shop"/></svg><span data-nav="shops"></span></button>
-    <button class="nitem" data-go="orders"><svg><use href="#i-orders"/></svg><span data-nav="orders"></span></button>
+    <button class="nitem centre" data-go="code"><span class="rondcode"><svg><use href="#i-code"/></svg></span><span data-nav="code"></span></button>
     <button class="nitem" data-go="cart"><svg><use href="#i-cart"/></svg><span data-nav="cart"></span><span class="cartcount" id="cc" hidden>0</span></button>
+    <button class="nitem" data-go="moi"><svg><use href="#i-user"/></svg><span data-nav="moi"></span></button>
   </div>
 </nav>
 

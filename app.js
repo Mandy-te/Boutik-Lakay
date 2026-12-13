@@ -113,7 +113,41 @@ const T = {
     askAgent:'Mot de passe oublié ? Demandez un lien par e-mail depuis la page de connexion. Si vous n\u2019avez plus accès à votre boîte, passez à une succursale Flashipping avec votre pièce d\u2019identité : un agent peut vous rouvrir l\u2019accès.',
     newCodeDone:'Nouveau code. L\u2019ancien ne vaut plus rien.',
     emailWhy:'Pour être prévenu dès que votre colis est disponible au comptoir.',
-    videoData:'La vidéo ne se télécharge que si vous appuyez sur lecture.'
+    videoData:'La vidéo ne se télécharge que si vous appuyez sur lecture.',
+    navCode:'Mon code', navMe:'Moi', me:'Moi', settings:'Paramètres',
+    pickupAt:'Je retire mes colis à', choosePickup:'Choisir mon comptoir ▾',
+    whereT:'Où recevoir mes colis', whereNote:'Le comptoir choisi est proposé à chaque commande.',
+    deliverySoon:'Livraison à une adresse : bientôt.',
+    pickup72:'Vous avez 72 h pour retirer votre colis après son arrivée. Vous payez sur place, après avoir vu l’article.',
+    byDefault:'Par défaut',
+    bvTitle:'Où retirez-vous vos colis ?', bvSub:'Regardez sans compte. Vous payez quand vous voyez l’article.', start:'Commencer',
+    parcelReady:'Colis arrivé !', atCounterUntil:'Au comptoir jusqu’à {d}', atCounter:'Au comptoir',
+    codeShow:'Montrez ce code à l’agent. Il reste sur ce téléphone, même sans Internet.',
+    toPay:'À payer', before:'Avant', trip:'Le trajet de votre colis',
+    tr1:'Confirmé', tr2:'En route', tr3:'Arrivé', tr4:'Retiré', call:'Appeler', route:'Itinéraire',
+    noParcel:'Aucun colis en cours.', codeLogin:'Connectez-vous pour retrouver vos codes de retrait.',
+    codeElsewhere:'Ce code est sur le téléphone qui a passé la commande.',
+    codeOffline:'Hors ligne : voici les codes gardés sur ce téléphone.',
+    partOf:'Part de {v}', oneParcel:'1 colis, même pour plusieurs vendeurs', pickupFee:'retrait',
+    checkedItems:'Articles cochés', keepUnchecked:'Les articles non cochés restent dans votre panier pour plus tard.',
+    checkOne:'Cochez au moins un article', totalIncl:'Total, retrait compris', allBox:'Tout',
+    nArticle:'{n} article', nArticles:'{n} articles', orderN:'Commander · {n}',
+    share:'Partager', shareShop:'Partager la boutique sur WhatsApp', inStockNow:'En stock maintenant',
+    verifiedShort:'Vérifiée', seeProfile:'Voir et modifier mon profil ›', hello:'Bienvenue',
+    guestSub:'Connectez-vous pour suivre vos commandes.',
+    toConfirm:'À confirmer', onWay:'En route', toPick:'À retirer', picked:'Retirées', allOrders:'Toutes',
+    cancelledP:'Annulées', seeAll:'Tout voir ›',
+    langCur:'Langue et devise', sellQ:'Vous vendez quelque chose ?', sellSub:'Ouvrez votre boutique, c’est gratuit pour commencer.',
+    accountSec:'Compte', displaySec:'Affichage', helpSec:'Aide et infos', profile:'Profil', password:'Mot de passe',
+    language:'Langue', currency:'Devise des prix', theme:'Thème', light:'Clair', autoT:'Auto', dark:'Sombre',
+    eco:'Économiseur de données', ecoSub:'Images légères, vidéos seulement sur demande',
+    photoN:'Photo {n}', enlarge:'Agrandir la photo {n}', close:'Fermer',
+    prevPhoto:'Photo précédente', nextPhoto:'Photo suivante', backA:'Retour',
+    marketAlt1:'Une rue de marché animée : étals de vêtements, de chaussures et de fruits',
+    marketAlt2:'Un étal de mode : chemises brodées, robes et sandales en cuir',
+    marketAlt3:'Une table de produits locaux : huile, café, épices, mangues et savons',
+    unavailable:'Indisponible', parcelLabel:'Colis {n} · {v}', myProfile:'Mon profil',
+    usdNote:'Au comptoir, vous payez toujours en gourdes.'
   },
   ht: {
     search:'Chèche yon atik', boost:'Mete devan', all:'Tout atik yo',
@@ -219,7 +253,41 @@ const T = {
     askAgent:'Ou bliye mo de pas ou ? Mande yon lyen pa imèl sou paj koneksyon an. Si w pa gen aksè ak bwat imèl ou ankò, pase nan yon sikisal Flashipping ak pyès idantite w : yon ajan ka relouvri aksè a.',
     newCodeDone:'Nouvo kòd. Ansyen an pa vo anyen ankò.',
     emailWhy:'Pou nou avèti w lè kolis ou disponib nan kontwa a.',
-    videoData:'Videyo a ap chaje sèlman si w peze bouton lekti a.'
+    videoData:'Videyo a ap chaje sèlman si w peze bouton lekti a.',
+    navCode:'Kòd mwen', navMe:'Mwen', me:'Mwen', settings:'Paramèt',
+    pickupAt:'M ap pran koli m nan', choosePickup:'Chwazi kontwa m ▾',
+    whereT:'Ki kote pou m resevwa koli m', whereNote:'N ap pwopoze kontwa sa a chak fwa w ap kòmande.',
+    deliverySoon:'Livrezon nan yon adrès : talè.',
+    pickup72:'Ou gen 72 è pou w pran koli w apre li rive. Ou peye sou plas, apre w fin wè atik la.',
+    byDefault:'Pa defo',
+    bvTitle:'Ki kote w ap pran koli w yo ?', bvSub:'Gade san kont. Ou peye lè w wè atik la.', start:'Kòmanse',
+    parcelReady:'Koli w rive !', atCounterUntil:'Nan kontwa a jiska {d}', atCounter:'Nan kontwa a',
+    codeShow:'Montre ajan an kòd sa a. Li rete sou telefòn sa a, menm san entènèt.',
+    toPay:'Pou peye', before:'Anvan', trip:'Wout koli w',
+    tr1:'Konfime', tr2:'Sou wout', tr3:'Rive', tr4:'Pran', call:'Rele', route:'Chemen',
+    noParcel:'Pa gen koli k ap vini.', codeLogin:'Konekte pou w jwenn kòd retrè w yo.',
+    codeElsewhere:'Kòd sa a sou telefòn ki te pase kòmand lan.',
+    codeOffline:'Pa gen entènèt : men kòd ki sou telefòn sa a.',
+    partOf:'Soti {v}', oneParcel:'1 pake, menm si gen plizyè machann', pickupFee:'retrè',
+    checkedItems:'Atik ou chwazi', keepUnchecked:'Atik ou pa chwazi yo rete nan panyen w pou pita.',
+    checkOne:'Chwazi omwen yon atik', totalIncl:'Total, ak retrè a', allBox:'Tout',
+    nArticle:'{n} atik', nArticles:'{n} atik', orderN:'Kòmande · {n}',
+    share:'Pataje', shareShop:'Pataje boutik la sou WhatsApp', inStockNow:'Nan stock kounye a',
+    verifiedShort:'Verifye', seeProfile:'Gade epi chanje pwofil mwen ›', hello:'Byenveni',
+    guestSub:'Konekte pou w swiv kòmand ou yo.',
+    toConfirm:'Pou konfime', onWay:'Sou wout', toPick:'Pou pran', picked:'Pran deja', allOrders:'Tout',
+    cancelledP:'Anile', seeAll:'Wè tout ›',
+    langCur:'Lang ak lajan', sellQ:'Ou vann yon bagay ?', sellSub:'Louvri boutik ou, li gratis pou kòmanse.',
+    accountSec:'Kont', displaySec:'Afichaj', helpSec:'Èd ak enfòmasyon', profile:'Pwofil', password:'Mo de pas',
+    language:'Lang', currency:'Lajan pou pri yo', theme:'Koulè ekran', light:'Klè', autoT:'Oto', dark:'Fonse',
+    eco:'Ekonomize done', ecoSub:'Imaj ki lejè, videyo sèlman si w mande',
+    photoN:'Foto {n}', enlarge:'Agrandi foto {n}', close:'Fèmen',
+    prevPhoto:'Foto anvan', nextPhoto:'Foto apre', backA:'Tounen',
+    marketAlt1:'Yon lari mache ak anpil moun : etal rad, soulye ak fwi',
+    marketAlt2:'Yon etal rad : chemiz bwode, wòb ak sandal an kwi',
+    marketAlt3:'Yon tab pwodwi lakay : lwil, kafe, epis, mango ak savon',
+    unavailable:'Pa disponib', parcelLabel:'Pake {n} · {v}', myProfile:'Pwofil mwen',
+    usdNote:'Nan kontwa a, se an goud ou toujou peye.'
   }
 };
 
@@ -248,6 +316,28 @@ let invite = true;        // session de passage tant qu'aucun compte n'est cree
 let roleCourant = null;   // 'acheteur', 'vendeur', 'agent' ou 'admin'
 let attenteConfirmation = null;   // adresse en attente de confirmation
 let venantDeConfirmer = false;    // on arrive d'un lien de confirmation
+
+/* Préférences d'affichage, gardées sur l'appareil. Aucune n'a besoin
+   d'un compte : un visiteur règle sa langue ou son mode économie avant
+   même de savoir s'il achètera. */
+function lirePref(k, d) {
+  try { const v = localStorage.getItem('bl:' + k); return v === null ? d : v; } catch (e) { return d; }
+}
+function ecrirePref(k, v) { try { localStorage.setItem('bl:' + k, v); } catch (e) {} }
+let devise = lirePref('devise', 'HTG') === 'USD' ? 'USD' : 'HTG';
+let eco = lirePref('eco', '0') === '1';
+let theme = lirePref('theme', 'auto');
+let comptoirPref = lirePref('comptoir', '');
+let filtreCmd = 'tout';
+let pileHist = 0;          // profondeur de l'historique interne, pour le bouton retour
+let galIndex = 0, galPhotos = [];
+
+function appliquerTheme() {
+  const r = document.documentElement;
+  if (theme === 'clair') r.setAttribute('data-theme', 'light');
+  else if (theme === 'sombre') r.setAttribute('data-theme', 'dark');
+  else r.removeAttribute('data-theme');
+}
 
 /* Retour d'un lien envoyé par courriel.
 
@@ -281,7 +371,30 @@ function esc(s) {
 }
 // Les montants sont en centimes partout. Une seule fonction les met en forme.
 function htg(c) { return new Intl.NumberFormat('fr-FR').format(Math.round(c / 100)) + ' HTG'; }
-function usd(c) { return (c / 100 / CONFIG.tauxUsd).toFixed(2) + ' $'; }
+function usd(c) { return (c / 100 / CONFIG.tauxUsd).toFixed(2).replace('.', ',') + ' $'; }
+// Prix affiché selon la devise choisie. On paie toujours en gourdes :
+// en mode dollars, la gourde reste écrite juste à côté.
+function prix1(c) { return devise === 'USD' ? usd(c) : htg(c); }
+function prix2(c) { return devise === 'USD' ? '= ' + htg(c) : '≈ ' + usd(c); }
+function nArt(n) { return t(n > 1 ? 'nArticles' : 'nArticle').replace('{n}', n); }
+function initiales(nom) {
+  const m = String(nom || '').trim().split(/\s+/);
+  return ((m[0] || '?').charAt(0) + (m.length > 1 ? m[m.length - 1].charAt(0) : '')).toUpperCase();
+}
+function pointPref() {
+  return (cache.points || []).filter(function (p) { return p.id === comptoirPref && p.actif !== false; })[0] || null;
+}
+function codeLisible(c) { const s = String(c || ''); return s.length === 6 ? s.slice(0, 3) + ' ' + s.slice(3) : s; }
+function quandJour(iso) {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }) + ', ' +
+      d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+const IMG_CAT = { rad: '/img/cat-mode.webp', bote: '/img/cat-beaute.webp', elek: '/img/cat-tech.webp',
+  'produits-locaux': '/img/cat-lakay.webp' };
+function coche(l) { return l.coche !== false; }
 function el(id) { return document.getElementById(id); }
 function val2(id) { const e = el(id); return e ? e.value.trim() : ''; }
 function glyphe(c) { return c === 'bote' ? 'g-bote' : (c === 'elek' ? 'g-elek' : 'g-rad'); }
@@ -426,7 +539,7 @@ function majBandeau() {
     txt.innerHTML = esc(t('roleAutre').replace('{role}', roleCourant)) +
       ' <a href="/gestion/">' + esc(t('versEspace')) + '</a>';
     b.hidden = false;
-  } else if (CONFIG.phase === 'pilote') {
+  } else if (CONFIG.phase === 'pilote' && (vue === 'home' || vue === 'cart')) {
     txt.textContent = t('payT') + ' · ' + t('zone') + ' : ' + CONFIG.zone;
     b.hidden = false;
   } else {
@@ -441,7 +554,7 @@ function carte(p) {
   const f = API.fourchette(p);
   // Variantes à prix différents : « à partir de », plutôt qu'un prix
   // affiché ici qui changerait sur la fiche.
-  const prix = f.min === f.max ? htg(f.min) : t('from') + ' ' + htg(f.min);
+  const prix = f.min === f.max ? prix1(f.min) : t('from') + ' ' + prix1(f.min);
   return '<button class="card" data-prod="' + esc(p.id) + '">' +
     '<span class="tile ' + teinte(p.categorie) + '">' +
       (enAvant(p) ? '<span class="boost">' + esc(t('boost')) + '</span>' : '') +
@@ -450,17 +563,22 @@ function carte(p) {
       '<span class="cname">' + esc(p.nom) + '</span>' +
       '<span class="cshop">' + esc(p.boutique ? p.boutique.nom : '') + '</span>' +
       '<span class="cprice num">' + prix + '</span>' +
-      '<span class="cusd num">' + usd(f.min) +
+      '<span class="cusd num">' + prix2(f.min) +
         (rupture ? ' · ' + esc(t('soldout')) : '') + '</span>' +
     '</span></button>';
 }
 
 function rendreRail() {
-  let h = '<button class="chip" data-cat="all" aria-pressed="' + (cat === 'all') + '">' +
-          esc(lang === 'fr' ? 'Tout' : 'Tout') + '</button>';
+  let h = '<button class="cat" data-cat="all" aria-pressed="' + (cat === 'all') + '">' +
+    '<span class="vign motif" style="background-color:var(--head);color:#fff"><svg aria-hidden="true">' +
+    '<use href="#i-grid"/></svg></span><span>' + esc(t('allBox')) + '</span></button>';
   cache.categories.forEach(function (c) {
-    h += '<button class="chip" data-cat="' + esc(c.code) + '" aria-pressed="' + (cat === c.code) + '">' +
-         esc(lang === 'fr' ? c.nom_fr : c.nom_ht) + '</button>';
+    const img = !eco && IMG_CAT[c.code];
+    h += '<button class="cat" data-cat="' + esc(c.code) + '" aria-pressed="' + (cat === c.code) + '">' +
+      '<span class="vign ' + teinte(c.code) + '">' +
+        (img ? '<img src="' + img + '" alt="" loading="lazy">'
+             : '<svg aria-hidden="true"><use href="#' + glyphe(c.code) + '"/></svg>') + '</span>' +
+      '<span>' + esc(lang === 'fr' ? c.nom_fr : c.nom_ht) + '</span></button>';
   });
   el('rail').innerHTML = h;
 }
@@ -475,6 +593,12 @@ function filtres() {
 }
 
 function rendreAccueil() {
+  rendreTete();
+  // Pendant une recherche, on va droit aux résultats.
+  const cherche = !!recherche.trim();
+  el('banniere').hidden = cherche;
+  el('colisPret').hidden = cherche;
+  if (!cherche) { rendreBanniere(); rendreColisPret(); }
   rendreRail();
   const liste = filtres();
   const vedettes = liste.filter(enAvant);
@@ -595,12 +719,30 @@ async function rendreBoutiques() {
 }
 
 async function rendreBoutique() {
-  const s = cache.boutiques.filter(function (x) { return x.id === boutiqueCourante; })[0];
-  if (!s) return;
-  el('shopBack').textContent = t('back');
+  let s = cache.boutiques.filter(function (x) { return x.id === boutiqueCourante; })[0];
+  if (!s) {
+    // Arrivé par un lien partagé : la liste n'est pas encore chargée.
+    try { const r = await API.boutiques(); cache.boutiques = r.data || []; } catch (e) {}
+    s = cache.boutiques.filter(function (x) { return x.id === boutiqueCourante; })[0];
+  }
+  if (!s || vue !== 'shop') return;
+  /* Chaque boutique est un étal : la photo d'un étal sous son auvent,
+     un comptoir en bois, puis la marchandise. */
   el('shopHead').innerHTML =
-    '<div class="sechead"><h2>' + esc(s.nom) + '</h2></div>' +
-    '<p class="note">' + esc(s.commune) + ' · ' + esc(t('verified')) + '</p>';
+    '<div class="shophero' + (eco ? ' motif' : '') + '">' +
+      (eco ? '' : '<img src="/img/boutique-etal.webp" alt="">') +
+      '<span class="scrim"></span>' +
+      '<button class="rond flottant gauche" data-retour aria-label="' + esc(t('backA')) + '">' +
+        '<svg><use href="#i-back"/></svg></button>' +
+      '<div class="wrap">' +
+        '<div class="shopid"><span class="avatar grand">' + esc(initiales(s.nom)) + '</span>' +
+          '<span style="min-width:0"><h1>' + esc(s.nom) + '</h1><small>✓ ' + esc(t('verifiedShort')) +
+          ' · ' + esc(s.commune) + '</small></span></div>' +
+        '<button class="partage" data-partage="b" data-id="' + esc(s.id) + '" data-titre="' + esc(s.nom) + '">' +
+          esc(t('shareShop')) + '</button>' +
+      '</div></div><div class="bois"></div>' +
+    (s.description ? '<div class="wrap"><p class="note">' + esc(s.description) + '</p></div>' : '');
+  el('shopStock').textContent = t('inStockNow');
   el('shopGrid').innerHTML = '<p class="empty">…</p>';
   try {
     const r = await API.produits({ boutique: s.id });
@@ -652,25 +794,28 @@ function majPrixAffiche() {
   if (v) varianteChoisie = v.id;
   const prix = prixDe(p, v);
   const zp = el('zonePrix'), zu = el('zoneUsd'), zs = el('zoneStock');
-  if (zp) zp.textContent = htg(prix);
-  if (zu) zu.textContent = usd(prix);
+  if (zp) zp.textContent = prix1(prix);
+  if (zu) zu.textContent = prix2(prix);
   if (zs) zs.textContent = v ? String(v.stock) : '0';
 }
 
 function rendreProduit() {
   const p = prodCourant;
   if (!p) return;
-  el('prodBack').textContent = t('back');
   const vars = (p.variantes || []).filter(function (v) { return v.stock > 0; });
   const rupture = stockTotal(p) <= 0;
   varianteChoisie = vars.length ? vars[0].id : null;
-  // Au premier affichage, on présélectionne la combinaison de la
-  // première variante disponible : l'acheteur voit un prix, pas un vide.
+
+  /* Un produit qui se décline sur plusieurs axes (couleur ET taille) se
+     choisit axe par axe. Sinon, seize puces « L · Jaune » à la suite. On
+     présélectionne la combinaison de la première variante disponible :
+     l'acheteur voit un prix, pas un vide. */
+  const axes = (p.axes || []).filter(function (a) {
+    return vars.some(function (v) { return v.attributs && v.attributs[a] != null; });
+  });
   choixAxes = {};
-  if (vars.length) {
-    Object.keys(vars[0].attributs || {}).forEach(function (k) {
-      choixAxes[k] = vars[0].attributs[k];
-    });
+  if (vars.length && axes.length) {
+    axes.forEach(function (a) { choixAxes[a] = vars[0].attributs[a]; });
   }
   const vidUrl = videoDe(p);
 
@@ -680,42 +825,91 @@ function rendreProduit() {
     vars.some(function (v) { return prixDe(p, v) !== prixDe(p, vars[0]); });
 
   let vh = '';
-  if (vars.length) {
+  if (vars.length && axes.length) {
+    vh = axes.map(function (a) {
+      const valeurs = [];
+      vars.forEach(function (v) {
+        const x = v.attributs[a];
+        if (x != null && valeurs.indexOf(x) === -1) valeurs.push(x);
+      });
+      return '<div><div class="vlabel">' + esc(a) + '</div><div class="variants">' +
+        valeurs.map(function (x) {
+          return '<button class="chip" data-axe="' + esc(a) + '" data-val="' + esc(x) + '" aria-pressed="' +
+            (choixAxes[a] === x) + '">' + esc(x) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+  } else if (vars.length) {
     vh = '<div><div class="vlabel">' + esc(t('size')) + '</div><div class="variants">' +
       vars.map(function (v, i) {
         return '<button class="chip" data-var="' + esc(v.id) + '" aria-pressed="' + (i === 0) + '">' +
           esc(v.libelle) +
-          (prixDifferents ? ' · ' + htg(prixDe(p, v)) : '') + '</button>';
+          (prixDifferents ? ' · ' + prix1(prixDe(p, v)) : '') + '</button>';
       }).join('') + '</div></div>';
   }
 
+  /* La galerie : toutes les photos de l'article, dans l'ordre fixé à la
+     publication. On ne rogne pas (une bouteille garde son goulot) et
+     seule la première photo se charge tout de suite. */
+  galPhotos = API.medias(p, 'image').map(function (m) { return API.photoUrl(m.chemin); }).filter(Boolean);
+  galIndex = 0;
+  const n = galPhotos.length;
+  el('prodGalerie').innerHTML =
+    '<div class="galerie ' + teinte(p.categorie) + '">' +
+      '<div class="galrail" id="galRail">' +
+        (n ? galPhotos.map(function (u, i) {
+          return '<button data-zoom="' + i + '" aria-label="' + esc(t('enlarge').replace('{n}', i + 1)) + '">' +
+            '<img src="' + esc(u) + '" alt="' + esc(p.nom + (n > 1 ? ' · ' + t('photoN').replace('{n}', i + 1) : '')) +
+            '"' + (i ? ' loading="lazy"' : '') + '></button>';
+        }).join('') : '<span class="vide"><svg aria-hidden="true"><use href="#' + glyphe(p.categorie) + '"/></svg></span>') +
+      '</div>' +
+      '<button class="rond flottant gauche" data-retour aria-label="' + esc(t('backA')) + '">' +
+        '<svg><use href="#i-back"/></svg></button>' +
+      '<button class="rond flottant droite" data-partage="p" data-id="' + esc(p.id) + '" data-titre="' +
+        esc(p.nom) + '" aria-label="' + esc(t('share')) + '"><svg><use href="#i-share"/></svg></button>' +
+      (n > 1 ? '<span class="galcompte num" id="galCompte">1 / ' + n + '</span>' : '') +
+    '</div>';
+  const rail = el('galRail');
+  rail.addEventListener('scroll', function () {
+    const k = Math.round(rail.scrollLeft / rail.clientWidth);
+    if (k !== galIndex && k >= 0 && k < n) majGalerie(k);
+  }, { passive: true });
+
   el('prod').innerHTML =
-    '<div class="phero ' + teinte(p.categorie) + '">' + visuel(p) + '</div>' +
-    '<h1 class="pname">' + esc(p.nom) + '</h1>' +
-    '<div class="prow"><span class="pprice num" id="zonePrix">' +
-      htg(prixDe(p, vars[0])) + '</span>' +
-      '<span class="cusd num" id="zoneUsd">' + usd(prixDe(p, vars[0])) + '</span></div>' +
-    '<p class="note" style="padding:0">' + esc(t('by')) + ' <strong>' +
-      esc(p.boutique ? p.boutique.nom : '') + '</strong>' +
-      (p.boutique ? ' · ' + esc(p.boutique.commune) : '') +
-      ' · <span class="num" id="zoneStock">' +
-      (vars[0] ? vars[0].stock : 0) + '</span> ' + esc(t('stock')) + '</p>' +
-    (p.description
-      ? '<p class="desc">' + esc(p.description) + '</p>' : '') +
+    (n > 1 ? '<div class="vignettes">' + galPhotos.map(function (u, i) {
+      return '<button data-galvoir="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="' +
+        esc(t('photoN').replace('{n}', i + 1)) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>';
+    }).join('') + '</div>' : '') +
+    '<div><h1 class="pname">' + esc(p.nom) + '</h1>' +
+    '<div class="prow"><span class="pprice num" id="zonePrix">' + prix1(prixDe(p, vars[0])) + '</span>' +
+      '<span class="cusd num" id="zoneUsd">' + prix2(prixDe(p, vars[0])) + '</span></div></div>' +
+    (p.boutique
+      ? '<button class="vendeurRow" data-shop="' + esc(p.boutique.id) + '"><span class="avatar">' +
+        esc(initiales(p.boutique.nom)) + '</span><span class="shopmeta" style="flex:1">' +
+        '<span class="shopname">' + esc(p.boutique.nom) + ' <span class="badge ok">' + esc(t('verified')) +
+        '</span></span><span class="shopsub">' + esc(p.boutique.commune) + ' · <span class="num" id="zoneStock">' +
+        (vars[0] ? vars[0].stock : 0) + '</span> ' + esc(t('stock')) + '</span></span>' +
+        '<svg style="width:18px;height:18px;color:var(--ink-soft);flex:none"><use href="#i-chev"/></svg></button>'
+      : '') +
     vh +
+    (p.description ? '<p class="desc">' + esc(p.description) + '</p>' : '') +
     // preload="metadata" : la vidéo ne se télécharge pas toute seule.
     // Sur un forfait haïtien, un téléchargement non demandé est un vol.
     (vidUrl
       ? '<div><div class="vlabel">' + esc(t('video')) + '</div>' +
         '<video class="pvideo" src="' + esc(vidUrl) + '" controls playsinline ' +
-        'preload="metadata"' + (photo(p) ? ' poster="' + esc(photo(p)) + '"' : '') + '></video>' +
-        '<p class="note" style="padding:4px 0 0">' + esc(t('videoData')) + '</p></div>'
+        'preload="' + (eco ? 'none' : 'metadata') + '"' + (photo(p) ? ' poster="' + esc(photo(p)) + '"' : '') +
+        '></video><p class="note" style="padding:4px 0 0">' + esc(t('videoData')) + '</p></div>'
       : '') +
     (p.prepaiement_exige
       ? '<div class="warnbox">' + esc(t('prepay')) + '</div>'
-      : blocPaiement()) +
+      : blocPaiement());
+
+  el('actionCorps').innerHTML = '<div class="actrow">' +
     '<button class="cta" id="addBtn"' + (rupture ? ' disabled' : '') + '>' +
-      esc(rupture ? t('soldout') : t('add')) + '</button>';
+      esc(rupture ? t('soldout') : t('add')) + '</button>' +
+    '<button class="rond jaune" data-go="cart" aria-label="' + esc(t('cart')) + '">' +
+      '<svg><use href="#i-cart"/></svg></button></div>';
+  el('actionbar').hidden = false;
 }
 
 /* ---------- Rendu : panier ------------------------------- */
@@ -728,8 +922,11 @@ function totaux() {
   // Un colis par ville d'origine, donc un frais par ville — même si
   // trois vendeurs du Cap sont dans le même panier.
   const origines = [];
+  let n = 0;
   panier.forEach(function (l) {
+    if (!coche(l)) return;
     sous += l.prix * l.quantite;
+    n += l.quantite;
     // On compte les boutiques par leur identifiant, pas par leur nom :
     // deux boutiques peuvent porter le même nom.
     if (!origines.some(function (o) { return o.boutique === l.boutiqueId; })) {
@@ -739,7 +936,7 @@ function totaux() {
   const pt = (cache.points || []).filter(function (p) { return p.id === pointChoisi; })[0];
   const colis = API.colisDuPanier(pt, origines, cache.tarifs);
   const frais = colis.reduce(function (s, c) { return s + c.frais; }, 0);
-  return { sous: sous, frais: frais, total: sous + frais, colis: colis };
+  return { sous: sous, frais: frais, total: sous + frais, colis: colis, n: n };
 }
 
 async function rendrePanier() {
@@ -749,24 +946,9 @@ async function rendrePanier() {
   if (!panier.length) {
     zone.innerHTML = '<p class="empty">' + esc(t('emptyCart')) + '</p>' +
       '<button class="ghost" data-go="home">' + esc(t('browse')) + '</button>';
+    el('actionbar').hidden = true;
     return;
   }
-
-  let h = '<div class="shoplist">' + panier.map(function (l, i) {
-    return '<div class="line">' +
-      '<span class="lthumb ' + teinte(l.categorie) + '">' +
-        (l.photo ? '<img src="' + esc(l.photo) + '" alt="">' :
-          '<svg><use href="#' + glyphe(l.categorie) + '"/></svg>') + '</span>' +
-      '<span class="lmeta">' +
-        '<span class="cname">' + esc(l.nom) + (l.libelle ? ' · ' + esc(l.libelle) : '') + '</span>' +
-        '<span class="cshop">' + esc(l.boutique) + '</span>' +
-        '<span class="cprice num">' + htg(l.prix * l.quantite) + '</span>' +
-      '</span>' +
-      '<span class="qty"><button data-dec="' + i + '" aria-label="moins">−</button>' +
-        '<span class="num" style="min-width:18px;text-align:center">' + l.quantite + '</span>' +
-        '<button data-inc="' + i + '" aria-label="plus">+</button></span>' +
-    '</div>';
-  }).join('') + '</div>';
 
   // Un compte est exigé pour commander. Pas pour naviguer : le mur à
   // l'entrée fait fuir un premier acheteur qui ne connaît pas encore la
@@ -774,31 +956,7 @@ async function rendrePanier() {
   // téléphone — perdu le téléphone, perdus l'historique et le code.
   const prof = await API.profil().catch(function () { return null; });
   invite = await API.estInvite().catch(function () { return true; });
-
-  if (invite) {
-    // Le compte se crée dans son propre espace, pas au milieu du panier :
-    // un formulaire d'inscription glissé entre les articles et le total
-    // fait abandonner. On explique et on y envoie.
-    h += '<div class="sechead"><h2 style="font-size:15px">' + esc(t('account')) + '</h2></div>' +
-      '<p class="note">' + esc(t('whyAccount')) + '</p>' +
-      '<button class="cta" data-go="compte">' + esc(t('goOrder')) + '</button>' +
-      '<div style="height:16px"></div>';
-  } else {
-    // Déjà connecté : on rappelle qui commande, on ne redemande rien.
-    // Ces informations sont dans son compte, il les y corrige.
-    h += '<div class="sechead"><h2 style="font-size:15px">' + esc(t('account')) + '</h2>' +
-        '<span class="pill done">' + esc(t('connected')) + '</span></div>' +
-      '<div class="totals">' +
-        '<div class="trow"><span>' + esc(t('yourName')) + '</span><strong>' +
-          esc(prof && prof.nom !== 'Nouveau client' ? prof.nom : '\u2014') + '</strong></div>' +
-        '<div class="trow"><span>' + esc(t('yourPhone')) + '</span>' +
-          '<strong class="num">' + esc(prof ? prof.telephone : '\u2014') + '</strong></div>' +
-        '<div class="trow"><span></span>' +
-          '<button class="lienCompte" data-go="compte">' + esc(t('editAccount')) + '</button></div>' +
-      '</div>' +
-      '<p class="note">' + esc(t('phoneWhy')) + '</p>' +
-      '<div id="compteErr"></div>';
-  }
+  if (vue !== 'cart') return;
 
   /* Le point de retrait se choisit en descendant : département, puis
      commune, puis le point. Avec des points dans tout le pays, une
@@ -823,6 +981,13 @@ async function rendrePanier() {
     return liste.filter(function (v) { return memeTexte(v, x); })[0] || null;
   };
 
+  // Le comptoir choisi au premier lancement passe avant la ville du profil.
+  const pp = pointPref();
+  if (!depRetrait && pp) {
+    depRetrait = pp.departement || departementDe(pp.commune);
+    comRetrait = pp.commune;
+    if (!pointChoisi) pointChoisi = pp.id;
+  }
   if (!depRetrait) {
     const sien = (prof && prof.departement) || departementDe(prof && prof.commune);
     depRetrait = dedans(deps, sien) || deps[0] || null;
@@ -844,6 +1009,79 @@ async function rendrePanier() {
   if (!dansCom.some(function (p) { return p.id === pointChoisi; })) {
     pointChoisi = dansCom.length ? dansCom[0].id : null;
   }
+  const pt = pts.filter(function (p) { return p.id === pointChoisi; })[0] || null;
+
+  /* Les articles, rangés par ville de départ : c'est ce qui fait un colis
+     et un frais. Chaque article se coche ; seuls les cochés partent dans
+     la commande et comptent dans le total. Les autres attendent ici. */
+  const groupes = [];
+  panier.forEach(function (l, i) {
+    const k = cleLieu(l.boutiqueCommune || '');
+    let g = groupes.filter(function (x) { return x.k === k; })[0];
+    if (!g) { g = { k: k, commune: l.boutiqueCommune || '—', lignes: [] }; groupes.push(g); }
+    g.lignes.push(i);
+  });
+  const fraisDe = function (g) {
+    const c = API.colisDuPanier(pt, [{ boutique: 'x', commune: g.commune }], cache.tarifs)[0];
+    return c ? c.frais : 0;
+  };
+  const etatCase = function (idx) {
+    const k = idx.filter(function (i) { return coche(panier[i]); }).length;
+    return k === 0 ? 'false' : (k === idx.length ? 'true' : 'mixed');
+  };
+
+  let h = '<div class="shoplist">' + groupes.map(function (g) {
+    const e = etatCase(g.lignes);
+    const titre = t('partOf').replace('{v}', g.commune);
+    return '<div class="groupe"><div class="grtete' + (e !== 'false' ? ' actif' : '') + '">' +
+      '<button class="case" role="checkbox" aria-checked="' + e + '" data-cochegrp="' + esc(g.k) +
+        '" aria-label="' + esc(titre) + '"><i></i></button>' +
+      '<span style="min-width:0"><b>' + esc(titre) + '</b><small>' + esc(t('oneParcel')) + '</small></span>' +
+      (pt ? '<span class="grfrais num">+' + prix1(fraisDe(g)) + ' ' + esc(t('pickupFee')) + '</span>' : '') +
+      '</div>' +
+      g.lignes.map(function (i) {
+        const l = panier[i];
+        return '<div class="cligne">' +
+          '<button class="case" role="checkbox" aria-checked="' + coche(l) + '" data-coche="' + i +
+            '" aria-label="' + esc(l.nom + (l.libelle ? ' · ' + l.libelle : '')) + '"><i></i></button>' +
+          '<span class="lthumb ' + teinte(l.categorie) + '">' +
+            (l.photo ? '<img src="' + esc(l.photo) + '" alt="">' :
+              '<svg><use href="#' + glyphe(l.categorie) + '"/></svg>') + '</span>' +
+          '<span class="lmeta">' +
+            '<span class="cname">' + esc(l.nom) + (l.libelle ? ' · ' + esc(l.libelle) : '') + '</span>' +
+            '<span class="cshop">' + esc(l.boutique) + '</span>' +
+            '<span style="display:flex;align-items:center;justify-content:space-between;gap:4px">' +
+              '<span class="cprice num">' + prix1(l.prix * l.quantite) + '</span>' +
+              '<span class="pas"><button data-dec="' + i + '" aria-label="−"><span>−</span></button>' +
+                '<span class="num">' + l.quantite + '</span>' +
+                '<button data-inc="' + i + '" aria-label="+"><span>+</span></button></span>' +
+            '</span>' +
+          '</span></div>';
+      }).join('') + '</div>';
+  }).join('') + '</div>';
+
+  if (invite) {
+    // Le compte se crée dans son propre espace, pas au milieu du panier :
+    // un formulaire d'inscription glissé entre les articles et le total
+    // fait abandonner. On explique ; le bouton du bas y envoie.
+    h += '<div class="sechead"><h2 style="font-size:15px">' + esc(t('account')) + '</h2></div>' +
+      '<p class="note">' + esc(t('whyAccount')) + '</p>';
+  } else {
+    // Déjà connecté : on rappelle qui commande, on ne redemande rien.
+    // Ces informations sont dans son compte, il les y corrige.
+    h += '<div class="sechead"><h2 style="font-size:15px">' + esc(t('account')) + '</h2>' +
+        '<span class="pill done">' + esc(t('connected')) + '</span></div>' +
+      '<div class="totals">' +
+        '<div class="trow"><span>' + esc(t('yourName')) + '</span><strong>' +
+          esc(prof && prof.nom !== 'Nouveau client' ? prof.nom : '—') + '</strong></div>' +
+        '<div class="trow"><span>' + esc(t('yourPhone')) + '</span>' +
+          '<strong class="num">' + esc(prof ? prof.telephone : '—') + '</strong></div>' +
+        '<div class="trow"><span></span>' +
+          '<button class="lienCompte" data-go="compte">' + esc(t('editAccount')) + '</button></div>' +
+      '</div>' +
+      '<p class="note">' + esc(t('phoneWhy')) + '</p>' +
+      '<div id="compteErr"></div>';
+  }
 
   h += '<div class="sechead"><h2 style="font-size:15px">' + esc(t('pickT')) + '</h2></div>' +
     '<div class="shoplist">' +
@@ -860,12 +1098,12 @@ async function rendrePanier() {
     '</div>' +
     (dansCom.length
       ? '<p class="note">' + esc(t('pickPoint')) + '</p><div class="picker">' +
-        dansCom.map(function (pt) {
-          return '<button class="pick" data-pick="' + esc(pt.id) + '" aria-pressed="' +
-            (pointChoisi === pt.id) + '">' +
+        dansCom.map(function (p) {
+          return '<button class="pick" data-pick="' + esc(p.id) + '" aria-pressed="' +
+            (pointChoisi === p.id) + '">' +
             '<span class="dot"></span><span class="shopmeta">' +
-            '<span class="shopname">' + esc(pt.nom) + '</span>' +
-            '<span class="shopsub">' + esc(pt.repere) + '</span>' +
+            '<span class="shopname">' + esc(p.nom) + '</span>' +
+            '<span class="shopsub">' + esc(p.repere) + '</span>' +
             '</span></button>';
         }).join('') + '</div>'
       : '<p class="note" style="color:var(--hot)">' + esc(t('noPoint')) + '</p>');
@@ -885,28 +1123,43 @@ async function rendrePanier() {
             ? '<em class="colisnote">' +
               esc(t('shopsGrouped').replace('{n}', c.boutiques.length)) + '</em>'
             : '') +
-          '</span><span class="num">' + htg(c.frais) + '</span></div>';
+          '</span><span class="num">' + prix1(c.frais) + '</span></div>';
       }).join('') +
       '</div>'
     : '';
 
   h += '<div style="height:14px"></div><div class="totals">' +
-    '<div class="trow"><span>' + esc(t('sub')) + '</span><span class="num">' + htg(tt.sous) + '</span></div>' +
+    '<div class="trow"><span>' + esc(t('checkedItems')) + ' (' + esc(nArt(tt.n)) + ')</span><span class="num">' +
+      prix1(tt.sous) + '</span></div>' +
     detailColis +
-    '<div class="trow"><span>' + esc(t('fee')) + '</span><span class="num">' + htg(tt.frais) + '</span></div>' +
-    '<div class="trow big"><span>' + esc(t('total')) + '</span><span class="num">' + htg(tt.total) + '</span></div>' +
-    '<div class="trow"><span></span><span class="num">' + usd(tt.total) + '</span></div>' +
+    '<div class="trow"><span>' + esc(t('fee')) + '</span><span class="num">' + prix1(tt.frais) + '</span></div>' +
+    '<div class="trow big"><span>' + esc(t('total')) + '</span><span class="num">' + prix1(tt.total) + '</span></div>' +
+    '<div class="trow"><span></span><span class="num">' + prix2(tt.total) + '</span></div>' +
     '</div>';
+  if (panier.some(function (l) { return !coche(l); })) {
+    h += '<p class="note">' + esc(t('keepUnchecked')) + '</p>';
+  }
 
   h += blocPaiement();
   h += '<div class="warnbox">' + esc(t('delay')) + '</div>';
   h += '<div id="cartErr"></div>';
-  // Sans compte, le bouton mène à l'inscription plutôt que d'échouer.
-  h += invite
-    ? '<button class="cta" data-go="compte">' + esc(t('goOrder')) + '</button>'
-    : '<button class="cta" id="orderBtn">' + esc(t('order')) + ' · ' + htg(tt.total) + '</button>';
-  h += '<div style="height:20px"></div>';
   zone.innerHTML = h;
+
+  const tout = panier.every(coche) ? 'true' : (panier.some(coche) ? 'mixed' : 'false');
+  el('actionCorps').innerHTML = '<div class="cartbar"><div class="actrow">' +
+      '<button class="toutbtn" role="checkbox" aria-checked="' + tout + '" id="toutCocher">' +
+        '<span class="case" aria-hidden="true" aria-checked="' + tout + '" style="width:auto;height:auto"><i></i></span>' +
+        esc(t('allBox')) + '</button>' +
+      '<span class="totalbar"><small>' + esc(t('totalIncl')) + '</small><b class="num">' + prix1(tt.total) +
+        '</b></span></div>' +
+    // Sans compte, le bouton mène à l'inscription plutôt que d'échouer.
+    (tt.n === 0
+      ? '<button class="cta" disabled>' + esc(t('checkOne')) + '</button>'
+      : (invite
+        ? '<button class="cta" data-go="compte">' + esc(t('goOrder')) + '</button>'
+        : '<button class="cta" id="orderBtn">' + esc(t('orderN').replace('{n}', nArt(tt.n))) + '</button>')) +
+    '</div>';
+  el('actionbar').hidden = false;
 }
 
 /* ---------- Rendu : confirmation -------------------------- */
@@ -1140,10 +1393,16 @@ async function rendreCommandes() {
     zone.innerHTML = '<p class="empty">' + esc(t('loadErr')) + '</p>';
     return;
   }
-  const liste = cache.commandes || [];
-  const pied = invite
-    ? ''
-    : '<button class="ghost" id="seDeconnecter">' + esc(t('signOut')) + '</button>';
+  const filtres = [['tout', 'allOrders'], ['confirmer', 'toConfirm'], ['route', 'onWay'],
+    ['retirer', 'toPick'], ['retirees', 'picked'], ['annulees', 'cancelledP']];
+  el('chipsCmd').innerHTML = filtres.map(function (x) {
+    return '<button class="chip" data-filtrecmd="' + x[0] + '" aria-pressed="' + (filtreCmd === x[0]) + '">' +
+      esc(t(x[1])) + '</button>';
+  }).join('');
+  const liste = (cache.commandes || []).filter(function (o) {
+    return filtreCmd === 'tout' || (GROUPES_CMD[filtreCmd] || []).indexOf(o.statut) !== -1;
+  });
+  const pied = '';
   zone.innerHTML = (liste.length ? liste.map(function (o) {
     const pl = pastille(o.statut);
     const l0 = (o.lignes && o.lignes[0]) || { nom_produit: '' };
@@ -1163,7 +1422,6 @@ async function rendreCommandes() {
 }
 
 async function rendreCommande() {
-  el('orderBack').textContent = t('back');
   const zone = el('order');
   let o = (cache.commandes || []).filter(function (x) { return x.id === commandeCourante; })[0];
   if (!o) {
@@ -1267,19 +1525,476 @@ async function rendreCommande() {
     '</div>';
 }
 
-/* ---------- Navigation ------------------------------------ */
+/* ---------- Habillage marché : accueil -------------------- */
+
+function rendreTete() {
+  const p = pointPref();
+  el('lieuSur').textContent = p ? t('pickupAt') : '';
+  el('lieuNom').textContent = p ? (p.commune + ' · ' + p.repere + ' ▾') : t('choosePickup');
+}
+
+/* La bannière ne se refait que si la langue ou le mode économie
+   changent : la re-créer à chaque lettre tapée dans la recherche
+   la ramènerait à la première photo. */
+function rendreBanniere() {
+  const z = el('banniere');
+  const cle = lang + (eco ? ':eco' : '');
+  if (!z || z.getAttribute('data-k') === cle) return;
+  z.setAttribute('data-k', cle);
+  if (eco) {
+    z.innerHTML = '<div class="banrail"><img src="/img/marche-scene.svg" alt="' +
+      esc(t('marketAlt1')) + '"></div>';
+    return;
+  }
+  const imgs = [['banniere-marche', 'marketAlt1'], ['banniere-mode', 'marketAlt2'],
+    ['banniere-lakay', 'marketAlt3']];
+  z.innerHTML = '<div class="banrail" id="banRail">' + imgs.map(function (x, i) {
+      return '<img src="/img/' + x[0] + '.webp" alt="' + esc(t(x[1])) + '"' +
+        (i ? ' loading="lazy"' : '') + '>';
+    }).join('') + '</div>' +
+    '<div class="points" aria-hidden="true">' + imgs.map(function (x, i) {
+      return '<span' + (i ? '' : ' class="on"') + '></span>';
+    }).join('') + '</div>';
+  const r = el('banRail');
+  r.addEventListener('scroll', function () {
+    const k = Math.round(r.scrollLeft / (r.clientWidth + 10));
+    Array.prototype.forEach.call(z.querySelectorAll('.points span'), function (s, j) {
+      s.classList.toggle('on', j === k);
+    });
+  }, { passive: true });
+}
+
+// Un colis qui attend au comptoir passe avant tout le reste.
+function rendreColisPret() {
+  const z = el('colisPret');
+  if (!z) return;
+  let prochain = null;
+  (cache.commandes || []).forEach(function (o) {
+    (o.colis || []).forEach(function (k) {
+      if (k.annule_le || k.statut !== 'au_point_retrait') return;
+      if (!prochain || (k.expire_le || '') < (prochain.expire_le || '')) prochain = k;
+    });
+  });
+  z.innerHTML = prochain
+    ? '<button class="colisPret" data-go="code"><svg aria-hidden="true"><use href="#i-box"/></svg>' +
+      '<span><b>' + esc(t('parcelReady')) + '</b><small>' +
+      esc(prochain.expire_le ? t('atCounterUntil').replace('{d}', quandJour(prochain.expire_le))
+        : t('atCounter')) + '</small></span><span class="go">' + esc(t('navCode')) + '</span></button>'
+    : '';
+}
+
+async function verifierColisPrets() {
+  if (invite) return;
+  try { cache.commandes = await API.mesCommandes(); } catch (e) { return; }
+  if (vue === 'home') rendreColisPret();
+}
+
+/* ---------- Fiche produit : galerie ----------------------- */
+
+function majGalerie(i) {
+  galIndex = i;
+  const c = el('galCompte');
+  if (c) c.textContent = (i + 1) + ' / ' + galPhotos.length;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-galvoir]'), function (b) {
+    b.setAttribute('aria-pressed', +b.getAttribute('data-galvoir') === i);
+  });
+}
+
+function allerPhoto(i, doux) {
+  const r = el('galRail');
+  if (r) r.scrollTo({ left: i * r.clientWidth, behavior: doux ? 'smooth' : 'auto' });
+  majGalerie(i);
+}
+
+function rendreVisionneuse() {
+  const n = galPhotos.length;
+  el('visionneuse').setAttribute('aria-label', prodCourant ? prodCourant.nom : '');
+  el('visionneuse').innerHTML =
+    '<div class="vishaut"><span class="num" style="font-weight:700">' + (galIndex + 1) + ' / ' + n +
+      '</span><button class="rond sombre" data-visferme aria-label="' + esc(t('close')) + '">' +
+      '<svg><use href="#i-x"/></svg></button></div>' +
+    '<div class="viscorps"><img src="' + esc(galPhotos[galIndex]) + '" alt="' +
+      esc((prodCourant ? prodCourant.nom : '') + ' · ' + t('photoN').replace('{n}', galIndex + 1)) + '">' +
+      (n > 1
+        ? '<button class="visfl g" data-visnav="-1" aria-label="' + esc(t('prevPhoto')) + '">' +
+          '<svg><use href="#i-back"/></svg></button>' +
+          '<button class="visfl d" data-visnav="1" aria-label="' + esc(t('nextPhoto')) + '">' +
+          '<svg><use href="#i-chev"/></svg></button>'
+        : '') +
+    '</div><div style="height:28px"></div>';
+}
+
+/* Le plein écran prend une entrée d'historique : le bouton retour
+   d'Android le ferme au lieu de quitter la fiche. */
+function ouvrirVisionneuse(i) {
+  galIndex = i;
+  rendreVisionneuse();
+  el('visionneuse').hidden = false;
+  document.body.style.overflow = 'hidden';
+  try {
+    pileHist++;
+    history.pushState({ v: vue, p: prodCourant ? prodCourant.id : null, i: pileHist, vis: 1 }, '');
+  } catch (e) {}
+}
+
+function fermerVisionneuse() {
+  el('visionneuse').hidden = true;
+  document.body.style.overflow = '';
+  allerPhoto(galIndex);
+}
+
+/* Partager un article ou une boutique : la feuille de partage du
+   téléphone quand elle existe (WhatsApp y est), sinon WhatsApp direct. */
+function partager(type, id, titre) {
+  const url = location.origin + '/?' + type + '=' + encodeURIComponent(id);
+  const texte = titre + ' · Konbit Market';
+  if (navigator.share) {
+    navigator.share({ title: texte, text: texte, url: url }).catch(function () {});
+    return;
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(texte + '\n' + url), '_blank', 'noopener');
+}
+
+/* ---------- Mon code ------------------------------------- */
+
+function ticketHtml(o, k, code, nColis) {
+  const pos = etapes(k.statut);
+  const pret = k.statut === 'au_point_retrait';
+  const lignes = (o.lignes || []).filter(function (l) { return l.colis === k.id && !l.annule_le; });
+  const aPayer = lignes.reduce(function (s, l) { return s + l.prix_unitaire * l.quantite; }, 0) +
+    (k.frais || 0);
+  const pl = pastille(k.statut);
+  const seg = [pos >= 1, pos >= 4, pos >= 5, pos >= 6];
+  return '<div class="ticket"><div class="tickhaut">' +
+      '<span class="tickref num">' + esc(o.reference) + (nColis > 1
+        ? ' · ' + esc(t('parcelLabel').replace('{n}', k.rang).replace('{v}', k.commune_origine)) : '') +
+      '</span>' +
+      '<span class="pill ' + pl.c + '">' + esc(pret ? t('atCounter') : t(pl.k)) + '</span>' +
+      (code
+        ? '<span class="ticketcode num">' + esc(codeLisible(code)) + '</span><p>' + esc(t('codeShow')) + '</p>'
+        : '<p>' + esc(t('codeElsewhere')) + '</p><div id="codeMsg-' + esc(k.id) + '" style="width:100%"></div>' +
+          '<button class="ghost" data-recode="' + esc(k.id) + '" data-ref="' + esc(o.reference) + '">' +
+          esc(t('lostCode')) + '</button>') +
+    '</div><div class="tickcoupe"><span></span></div>' +
+    '<div class="tickbas"><span><small>' + esc(t('toPay')) + '</small><b class="num">' + htg(aPayer) +
+      '</b></span>' +
+      (k.expire_le
+        ? '<span style="text-align:right"><small>' + esc(t('before')) + '</small>' +
+          '<b style="font-family:var(--body);font-weight:700;font-size:15px">' +
+          esc(quandJour(k.expire_le)) + '</b></span>'
+        : '') +
+    '</div></div>' +
+    '<div class="trajet"><b>' + esc(t('trip')) + '</b><div class="seg">' +
+      ['tr1', 'tr2', 'tr3', 'tr4'].map(function (x, j) {
+        return '<span' + (seg[j] ? ' class="ok"' : '') + '>' + esc(t(x)) + '</span>';
+      }).join('') + '</div></div>';
+}
+
+function comptoirHtml(p) {
+  if (!p) return '';
+  const carte = 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(p.nom + ', ' + (p.repere || '') + ', ' + (p.commune || '') + ', Haïti');
+  return '<div class="comptoirInfo"><b>' + esc(p.nom) + '</b><small>' + esc(p.repere || '') + '</small></div>' +
+    '<div class="duo">' +
+      (p.telephone ? '<a class="clair" href="tel:' + esc(p.telephone) + '">' + esc(t('call')) + '</a>' : '') +
+      '<a class="plein" href="' + esc(carte) + '" target="_blank" rel="noopener"' +
+        (p.telephone ? '' : ' style="grid-column:1 / -1"') + '>' + esc(t('route')) + '</a>' +
+    '</div>';
+}
+
+async function rendreCode() {
+  const z = el('codeCorps');
+  invite = await API.estInvite().catch(function () { return true; });
+  if (vue !== 'code') return;
+  if (invite) {
+    z.innerHTML = '<div class="blancvide"><p>' + esc(t('codeLogin')) + '</p>' +
+      '<button class="cta" data-connexion="1" style="background:var(--sun);color:#14161C">' +
+      esc(t('signIn')) + '</button></div>';
+    return;
+  }
+  z.innerHTML = '<p class="blancvide">…</p>';
+  let horsReseau = false;
+  try { cache.commandes = await API.mesCommandes(); } catch (e) { horsReseau = true; }
+  if (vue !== 'code') return;
+
+  /* Sans réseau, les codes gardés sur le téléphone restent lisibles :
+     c'est exactement le moment où on en a besoin, au comptoir. */
+  if (horsReseau) {
+    let tous = {};
+    try { tous = JSON.parse(localStorage.getItem('bl:codes') || '{}'); } catch (e) {}
+    const refs = Object.keys(tous);
+    z.innerHTML = '<p class="blancvide" style="padding:14px 0 0">' + esc(t('codeOffline')) + '</p>' +
+      (refs.length ? refs.map(function (ref) {
+        const c = tous[ref];
+        const liste = typeof c === 'string' ? [c] : Object.keys(c || {}).map(function (k) { return c[k]; });
+        return liste.map(function (code) {
+          return '<div class="ticket"><div class="tickhaut"><span class="tickref num">' + esc(ref) +
+            '</span><span class="ticketcode num">' + esc(codeLisible(code)) + '</span></div></div>';
+        }).join('');
+      }).join('') : '');
+    return;
+  }
+
+  const tickets = [];
+  (cache.commandes || []).forEach(function (o) {
+    const colis = o.colis || [];
+    const codes = API.codeLocal(o.reference) || {};
+    colis.forEach(function (k) {
+      const pos = etapes(k.statut);
+      if (k.annule_le || pos < 0 || pos >= 6) return;
+      tickets.push({ o: o, k: k, pos: pos, n: colis.length,
+        code: codes[k.id] || (colis.length === 1 ? codes.ancien : null) });
+    });
+  });
+  tickets.sort(function (a, b) { return b.pos - a.pos; });
+
+  if (!tickets.length) {
+    z.innerHTML = '<div class="blancvide"><p>' + esc(t('noParcel')) + '</p>' +
+      '<button class="ghost" data-cmd="tout">' + esc(t('orders')) + '</button></div>';
+    return;
+  }
+  const vus = [];
+  z.innerHTML = tickets.map(function (x) {
+    const p = x.o.point;
+    const cle = p ? p.nom : '';
+    const info = (p && vus.indexOf(cle) === -1) ? (vus.push(cle), comptoirHtml(p)) : '';
+    return ticketHtml(x.o, x.k, x.code, x.n) + info;
+  }).join('<div style="height:18px"></div>') +
+  '<div style="height:16px"></div><button class="ghost" data-cmd="tout" style="background:transparent;color:#fff;border-color:#fff">' +
+    esc(t('orders')) + '</button>';
+}
+
+/* ---------- Moi ------------------------------------------ */
+
+const GROUPES_CMD = {
+  confirmer: ['recue'],
+  route: ['confirmee', 'en_preparation', 'prete', 'en_transit', 'payee', 'fonds_bloques'],
+  retirer: ['au_point_retrait'],
+  retirees: ['code_valide', 'fonds_liberes', 'cloturee'],
+  annulees: ['remboursee', 'abandonnee', 'litige']
+};
+
+function ligneMenu(go, ico, fond, encre, lib, val) {
+  return '<button class="ligne" data-go="' + go + '"><span class="ico" style="background:' + fond +
+    ';color:' + encre + '"><svg><use href="#' + ico + '"/></svg></span><span class="txt">' + esc(lib) +
+    '</span>' + (val ? '<span class="val">' + esc(val) + '</span>' : '') +
+    '<svg class="chev"><use href="#i-chev"/></svg></button>';
+}
+
+async function rendreMoi() {
+  const z = el('moiCorps');
+  invite = await API.estInvite().catch(function () { return true; });
+  const prof = invite ? null : await API.profil().catch(function () { return null; });
+  if (!invite && !(cache.commandes || []).length) {
+    try { cache.commandes = await API.mesCommandes(); } catch (e) {}
+  }
+  if (vue !== 'moi') return;
+  const nom = prof && prof.nom && prof.nom !== 'Nouveau client' ? prof.nom : '';
+  const combien = function (cle) {
+    return (cache.commandes || []).filter(function (o) {
+      return (GROUPES_CMD[cle] || []).indexOf(o.statut) !== -1;
+    }).length;
+  };
+  const etat = function (cle, cls, ico, lib) {
+    const n = invite ? 0 : combien(cle);
+    return '<button data-cmd="' + cle + '"><span class="ic ' + cls + '"><svg><use href="#' + ico + '"/></svg>' +
+      (n && cle !== 'retirees' ? '<em>' + n + '</em>' : '') + '</span>' + esc(t(lib)) + '</button>';
+  };
+  const pp = pointPref();
+  z.innerHTML =
+    '<div class="moihaut motif"><div class="wrap">' +
+      '<div class="moiid">' +
+        (invite
+          ? '<span class="qui"><span class="moiav">?</span><span style="min-width:0"><b>' + esc(t('hello')) +
+            '</b><small>' + esc(t('guestSub')) + '</small></span></span>'
+          : '<button class="qui" data-go="compte"><span class="moiav">' + esc(initiales(nom || '?')) +
+            '</span><span style="min-width:0"><b>' + esc(nom || t('myAccount')) + '</b><small>' +
+            esc(t('seeProfile')) + '</small></span></button>') +
+        '<button class="rond bleu" data-go="params" aria-label="' + esc(t('settings')) + '">' +
+          '<svg><use href="#i-sliders"/></svg></button>' +
+      '</div>' +
+      (invite
+        ? '<div class="moiboutons"><button class="b1" data-connexion="1">' + esc(t('signIn')) + '</button>' +
+          '<button class="b2" data-connexion="0">' + esc(t('newAccount')) + '</button></div>'
+        : '') +
+    '</div></div>' +
+    '<svg class="frange" aria-hidden="true"><rect width="100%" height="22" fill="url(#auvent)"/></svg>' +
+    '<div class="wrap">' +
+      '<div class="carte" style="margin-top:4px"><div class="cartetete"><h2>' + esc(t('orders')) + '</h2>' +
+        '<button data-cmd="tout">' + esc(t('seeAll')) + '</button></div>' +
+        '<div class="etats">' +
+          etat('confirmer', 'e1', 'i-phone', 'toConfirm') + etat('route', 'e2', 'i-truck', 'onWay') +
+          etat('retirer', 'e3', 'i-box', 'toPick') + etat('retirees', 'e4', 'i-check', 'picked') +
+        '</div></div>' +
+      '<div class="carte liste">' +
+        ligneMenu('lieu', 'i-pin', '#FBE3E6', '#C8102E', t('whereT'), pp ? pp.commune : '') +
+        ligneMenu('params', 'i-globe', '#E4E8FB', '#1B2FA0', t('langCur'),
+          (lang === 'ht' ? 'KR' : 'FR') + ' · ' + devise) +
+        (invite ? '' : ligneMenu('messages', 'i-bell', '#DCF0E4', '#14663C', t('messages'), '')) +
+      '</div>' +
+      '<a class="vendre" href="/devenir-vendeur/"><span class="ico"><svg><use href="#i-shop"/></svg></span>' +
+        '<span style="flex:1;min-width:0"><b>' + esc(t('sellQ')) + '</b><small>' + esc(t('sellSub')) +
+        '</small></span><svg style="width:20px;height:20px;flex:none"><use href="#i-chev"/></svg></a>' +
+    '</div>';
+}
+
+/* ---------- Paramètres ----------------------------------- */
+
+async function rendreParams() {
+  invite = await API.estInvite().catch(function () { return true; });
+  if (vue !== 'params') return;
+  const seg = function (cle, options) {
+    return '<span class="seg2">' + options.map(function (o) {
+      return '<button data-pref="' + cle + ':' + o[0] + '" aria-pressed="' + o[2] + '">' + esc(o[1]) + '</button>';
+    }).join('') + '</span>';
+  };
+  const rangee = function (ico, lib, sous, droite) {
+    return '<div class="ligne"><span class="ico" style="background:var(--soft);color:var(--ink)">' +
+      '<svg><use href="#' + ico + '"/></svg></span><span class="txt">' + esc(lib) +
+      (sous ? '<small>' + esc(sous) + '</small>' : '') + '</span>' + droite + '</div>';
+  };
+  const lien = function (href, ico, lib) {
+    return '<a class="ligne" href="' + href + '"><span class="ico" style="background:var(--soft);color:var(--ink)">' +
+      '<svg><use href="#' + ico + '"/></svg></span><span class="txt">' + esc(lib) + '</span>' +
+      '<svg class="chev"><use href="#i-chev"/></svg></a>';
+  };
+  el('paramsCorps').innerHTML =
+    '<p class="sect">' + esc(t('accountSec')) + '</p><div class="carte liste" style="margin-top:0">' +
+      (invite
+        ? '<button class="ligne" data-connexion="1"><span class="ico" style="background:var(--soft);color:var(--ink)">' +
+          '<svg><use href="#i-user"/></svg></span><span class="txt">' + esc(t('signIn')) + '</span>' +
+          '<svg class="chev"><use href="#i-chev"/></svg></button>'
+        : ligneMenu('compte', 'i-user', 'var(--soft)', 'var(--ink)', t('profile'), '') +
+          lien('/mot-de-passe-oublie/', 'i-lock', t('password'))) +
+      ligneMenu('lieu', 'i-pin', 'var(--soft)', 'var(--ink)', t('whereT'),
+        pointPref() ? pointPref().commune : '') +
+    '</div>' +
+    '<p class="sect">' + esc(t('displaySec')) + '</p><div class="carte liste" style="margin-top:0">' +
+      rangee('i-globe', t('language'), '', seg('lang', [['fr', 'FR', lang === 'fr'], ['ht', 'Kreyòl', lang === 'ht']])) +
+      rangee('i-cash', t('currency'), devise === 'USD' ? t('usdNote') : '',
+        seg('devise', [['HTG', 'HTG', devise === 'HTG'], ['USD', 'USD', devise === 'USD']])) +
+      rangee('i-moon', t('theme'), '', seg('theme', [['clair', t('light'), theme === 'clair'],
+        ['auto', t('autoT'), theme === 'auto'], ['sombre', t('dark'), theme === 'sombre']])) +
+      rangee('i-bars', t('eco'), t('ecoSub'), '<button class="inter" role="switch" aria-checked="' + eco +
+        '" data-pref="eco:' + (eco ? '0' : '1') + '" aria-label="' + esc(t('eco')) + '"><i></i></button>') +
+    '</div>' +
+    '<p class="sect">' + esc(t('helpSec')) + '</p><div class="carte liste" style="margin-top:0">' +
+      lien('/devenir-vendeur/', 'i-shop', t('sellHere')) +
+      lien('/conditions/', 'i-doc', t('footTerms')) +
+      lien('/confidentialite/', 'i-lock', t('footPrivacy')) +
+    '</div>' +
+    (invite ? '' : '<button class="ghost" id="seDeconnecter" style="margin-top:18px">' + esc(t('signOut')) + '</button>') +
+    '<p class="versionTxt">Konbit Market · v8</p>';
+}
+
+/* ---------- Où recevoir mes colis ------------------------- */
+
+function pointsTries() {
+  return (cache.points || []).filter(function (p) { return p.actif !== false; })
+    .sort(function (a, b) { return String(a.nom).localeCompare(String(b.nom)); });
+}
+
+function radioPoint(p, on, attr) {
+  return '<button class="radio" ' + attr + '="' + esc(p.id) + '" aria-pressed="' + on + '">' +
+    '<span class="rdot"></span><span class="txt"><b>' + esc(p.commune) + '</b><small>' +
+    esc(p.nom + ' · ' + (p.repere || '')) + '</small></span>' +
+    (on && attr === 'data-lieu' ? '<span class="tag">' + esc(t('byDefault')) + '</span>' : '') + '</button>';
+}
+
+function rendreLieu() {
+  el('lieuCorps').innerHTML =
+    '<p class="note" style="padding-top:0">' + esc(t('whereNote')) + '</p>' +
+    '<div class="radios">' + pointsTries().map(function (p) {
+      return radioPoint(p, p.id === comptoirPref, 'data-lieu');
+    }).join('') + '</div>' +
+    '<div class="jaunebox" style="margin-top:14px"><svg aria-hidden="true"><use href="#i-clock"/></svg>' +
+      '<span>' + esc(t('pickup72')) + '</span></div>' +
+    '<p class="note">' + esc(t('deliverySoon')) + '</p>';
+}
+
+function choisirComptoir(id) {
+  comptoirPref = id;
+  ecrirePref('comptoir', id);
+  const p = pointPref();
+  if (p) {
+    pointChoisi = p.id;
+    depRetrait = p.departement || departementDe(p.commune);
+    comRetrait = p.commune;
+  }
+}
+
+/* ---------- Premier lancement ----------------------------- */
+
+let bvChoix = null;
+
+function rendreBienvenue() {
+  const pts = pointsTries();
+  if (!bvChoix && pts.length) bvChoix = (pointPref() || pts[0]).id;
+  el('bienvenue').innerHTML =
+    '<div class="bvphoto' + (eco ? ' motif' : '') + '">' +
+      (eco ? '' : '<img src="/img/bienvenue-marche.webp" alt="' + esc(t('marketAlt1')) + '">') +
+      '<span class="scrimHaut"></span>' +
+      '<div class="wrap bvbarre"><span class="bvmarque">Konbit <em>Market</em></span>' +
+        '<span class="bvlang"><button data-bvlang="fr" aria-pressed="' + (lang === 'fr') + '">Français</button>' +
+        '<button data-bvlang="ht" aria-pressed="' + (lang === 'ht') + '">Kreyòl</button></span></div>' +
+    '</div>' +
+    '<div class="wrap bvcorps"><h1>' + esc(t('bvTitle')) + '</h1><p>' + esc(t('bvSub')) + '</p>' +
+      '<div class="radios">' + pts.map(function (p) { return radioPoint(p, p.id === bvChoix, 'data-bvlieu'); }).join('') +
+      '</div><button class="bvgo" id="bvGo">' + esc(t('start')) + '</button></div>';
+}
+
+function ouvrirBienvenue() {
+  rendreBienvenue();
+  el('bienvenue').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+/* ---------- Navigation ------------------------------------
+
+   Chaque changement d'écran pousse une entrée d'historique : le bouton
+   retour d'Android ramène à l'écran d'avant au lieu de fermer l'app. */
 
 const VUES = ['home', 'shops', 'shop', 'product', 'cart', 'done', 'orders', 'order',
-  'compte', 'messages'];
+  'compte', 'messages', 'code', 'moi', 'params', 'lieu'];
+// L'onglet allumé en bas pour chaque écran.
+const ONGLET = { home: 'home', product: 'home', shops: 'shops', shop: 'shops', code: 'code', done: 'code',
+  cart: 'cart', moi: 'moi', orders: 'moi', order: 'moi', compte: 'moi', messages: 'moi', params: 'moi', lieu: 'moi' };
+// Écrans qui ont leur propre en-tête (photo ou auvent) : pas de barre de titre.
+const SANS_BARRE = ['home', 'product', 'shop', 'moi'];
 
-function aller(v) {
+function titreVue(v) {
+  const m = { shops: 'shops', cart: 'cart', done: 'doneT', orders: 'orders',
+    compte: invite ? 'myAccount' : 'myProfile', messages: 'messages', code: 'navCode',
+    params: 'settings', lieu: 'whereT' };
+  if (v === 'order') {
+    const o = (cache.commandes || []).filter(function (x) { return x.id === commandeCourante; })[0];
+    return o ? o.reference : t('orders');
+  }
+  return m[v] ? t(m[v]) : '';
+}
+
+function aller(v, o) {
+  o = o || {};
   if (v === 'product' || v === 'shop' || v === 'order') vuePrec = vue;
+  const meme = v === vue && !o.force;
   vue = v;
+  document.body.setAttribute('data-vue', v);
   VUES.forEach(function (id) { el('view-' + id).hidden = (id !== v); });
   Array.prototype.forEach.call(document.querySelectorAll('.nitem'), function (b) {
-    if (b.getAttribute('data-go') === v) b.setAttribute('aria-current', 'page');
+    if (b.getAttribute('data-go') === ONGLET[v]) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
+  el('tete').hidden = v !== 'home';
+  el('topbar').hidden = SANS_BARRE.indexOf(v) !== -1;
+  el('topTitre').textContent = titreVue(v);
+  el('actionbar').hidden = true;
+  if (!o.pop) {
+    try {
+      const st = { v: v, p: prodCourant ? prodCourant.id : null, b: boutiqueCourante, c: commandeCourante };
+      if (meme) { st.i = pileHist; history.replaceState(st, ''); }
+      else { pileHist++; st.i = pileHist; history.pushState(st, ''); }
+    } catch (e) {}
+  }
   if (v === 'home') rendreAccueil();
   if (v === 'shops') rendreBoutiques();
   if (v === 'shop') rendreBoutique();
@@ -1290,10 +2005,39 @@ function aller(v) {
   if (v === 'order') rendreCommande();
   if (v === 'compte') rendreCompte();
   if (v === 'messages') rendreMessages();
+  if (v === 'code') rendreCode();
+  if (v === 'moi') rendreMoi();
+  if (v === 'params') rendreParams();
+  if (v === 'lieu') rendreLieu();
   majBandeau();
   majEtatCompte();
-  window.scrollTo(0, 0);
+  if (!meme) window.scrollTo(0, 0);
 }
+
+function retour() {
+  if (pileHist > 0) history.back();
+  else aller('home');
+}
+
+window.addEventListener('popstate', function (ev) {
+  const st = ev.state || { v: 'home', i: 0 };
+  pileHist = st.i || 0;
+  // Le plein écran se ferme d'abord, sans quitter la fiche.
+  if (!el('visionneuse').hidden) { fermerVisionneuse(); return; }
+  if (!el('bienvenue').hidden) return;
+  if (st.b) boutiqueCourante = st.b;
+  if (st.c) commandeCourante = st.c;
+  if (st.v === 'product' && st.p && (!prodCourant || prodCourant.id !== st.p)) {
+    const pr = (cache.produits || []).filter(function (x) { return x.id === st.p; })[0];
+    if (pr) prodCourant = pr;
+    else {
+      API.produit(st.p).then(function (x) { prodCourant = x; aller('product', { pop: true, force: true }); })
+        .catch(function () { aller('home', { pop: true, force: true }); });
+      return;
+    }
+  }
+  aller(st.v || 'home', { pop: true, force: true });
+});
 
 function majEtatCompte() {
   const s = el('compteEtat');
@@ -1384,11 +2128,10 @@ function majCompteur() {
 
 function appliquerLangue() {
   document.documentElement.lang = lang === 'ht' ? 'ht' : 'fr';
-  el('lgFr').setAttribute('aria-pressed', lang === 'fr');
-  el('lgHt').setAttribute('aria-pressed', lang === 'ht');
   el('q').placeholder = t('search');
   el('q').setAttribute('aria-label', t('search'));
-  const map = { home: 'navHome', shops: 'navShops', orders: 'navOrders', cart: 'navCart' };
+  el('retourBtn').setAttribute('aria-label', t('backA'));
+  const map = { home: 'navHome', shops: 'navShops', code: 'navCode', cart: 'navCart', moi: 'navMe' };
   Object.keys(map).forEach(function (k) {
     const s = document.querySelector('[data-nav="' + k + '"]');
     if (s) s.textContent = t(map[k]);
@@ -1418,6 +2161,8 @@ async function envoyerCommande() {
     err.innerHTML = '<div class="erreur">' + esc(t('pickT')) + '</div>';
     return;
   }
+  const aEnvoyer = panier.filter(coche);
+  if (!aEnvoyer.length) return;
 
   envoiEnCours = true;
   err.innerHTML = '';
@@ -1426,11 +2171,12 @@ async function envoyerCommande() {
 
   try {
     const res = await API.creerCommande(
-      panier.map(function (l) { return { variante: l.variante, quantite: l.quantite }; }),
+      aEnvoyer.map(function (l) { return { variante: l.variante, quantite: l.quantite }; }),
       pointChoisi
     );
     derniereCommande = res;
-    panier = [];
+    // Les articles non cochés restent dans le panier pour plus tard.
+    panier = panier.filter(function (l) { return !coche(l); });
     sauverPanier();
     majCompteur();
     cache.commandes = [];
@@ -1441,7 +2187,7 @@ async function envoyerCommande() {
     btn.textContent = t('order');
   } finally {
     envoiEnCours = false;
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
   }
 }
 
@@ -1466,10 +2212,77 @@ document.addEventListener('click', function (ev) {
     appliquerLangue();
     return;
   }
-  if (cible.id === 'markBtn') { aller('home'); return; }
-  if (cible.id === 'shopBack' || cible.id === 'prodBack') { aller(vuePrec); return; }
-  if (cible.id === 'orderBack') { aller('orders'); return; }
   if (cible.id === 'orderBtn') { envoyerCommande(); return; }
+
+  const cherche = function (sel) { return ev.target.closest ? ev.target.closest(sel) : null; };
+  let x;
+  if ((x = cherche('[data-retour]'))) { retour(); return; }
+  if ((x = cherche('[data-partage]'))) {
+    partager(x.getAttribute('data-partage'), x.getAttribute('data-id'), x.getAttribute('data-titre'));
+    return;
+  }
+  if ((x = cherche('[data-zoom]'))) { ouvrirVisionneuse(+x.getAttribute('data-zoom')); return; }
+  if ((x = cherche('[data-galvoir]'))) { allerPhoto(+x.getAttribute('data-galvoir'), true); return; }
+  if ((x = cherche('[data-visferme]'))) { history.back(); return; }
+  if ((x = cherche('[data-visnav]'))) {
+    galIndex = (galIndex + (+x.getAttribute('data-visnav')) + galPhotos.length) % galPhotos.length;
+    rendreVisionneuse();
+    return;
+  }
+  if ((x = cherche('[data-coche]'))) {
+    const l = panier[+x.getAttribute('data-coche')];
+    if (l) { l.coche = !coche(l); sauverPanier(); rendrePanier(); }
+    return;
+  }
+  if ((x = cherche('[data-cochegrp]'))) {
+    const k = x.getAttribute('data-cochegrp');
+    const du = panier.filter(function (l) { return cleLieu(l.boutiqueCommune || '') === k; });
+    const tous = du.every(coche);
+    du.forEach(function (l) { l.coche = !tous; });
+    sauverPanier();
+    rendrePanier();
+    return;
+  }
+  if (cible.id === 'toutCocher') {
+    const tous = panier.every(coche);
+    panier.forEach(function (l) { l.coche = !tous; });
+    sauverPanier();
+    rendrePanier();
+    return;
+  }
+  if ((x = cherche('[data-pref]'))) {
+    const kv = x.getAttribute('data-pref').split(':');
+    if (kv[0] === 'lang') {
+      lang = kv[1]; ecrirePref('lang', lang); appliquerLangue(); return;
+    }
+    if (kv[0] === 'devise') { devise = kv[1] === 'USD' ? 'USD' : 'HTG'; ecrirePref('devise', devise); }
+    if (kv[0] === 'theme') { theme = kv[1]; ecrirePref('theme', theme); appliquerTheme(); }
+    if (kv[0] === 'eco') { eco = kv[1] === '1'; ecrirePref('eco', eco ? '1' : '0'); }
+    rendreParams();
+    return;
+  }
+  if ((x = cherche('[data-lieu]'))) { choisirComptoir(x.getAttribute('data-lieu')); rendreLieu(); return; }
+  if ((x = cherche('[data-bvlieu]'))) { bvChoix = x.getAttribute('data-bvlieu'); rendreBienvenue(); return; }
+  if ((x = cherche('[data-bvlang]'))) {
+    lang = x.getAttribute('data-bvlang'); ecrirePref('lang', lang); appliquerLangue(); rendreBienvenue();
+    return;
+  }
+  if (cible.id === 'bvGo') {
+    if (bvChoix) choisirComptoir(bvChoix);
+    ecrirePref('bienvenue', '1');
+    el('bienvenue').hidden = true;
+    document.body.style.overflow = '';
+    rendreAccueil();
+    return;
+  }
+  if ((x = cherche('[data-cmd]'))) { filtreCmd = x.getAttribute('data-cmd'); aller('orders'); return; }
+  if ((x = cherche('[data-filtrecmd]'))) { filtreCmd = x.getAttribute('data-filtrecmd'); rendreCommandes(); return; }
+  if ((x = cherche('[data-connexion]'))) {
+    attenteConfirmation = null; venantDeConfirmer = false;
+    modeConnexion = x.getAttribute('data-connexion') === '1';
+    aller('compte');
+    return;
+  }
 
   if (cible.id === 'versConnexion') {
     attenteConfirmation = null; venantDeConfirmer = false;
@@ -1634,8 +2447,9 @@ document.addEventListener('click', function (ev) {
         return;
       }
 
-      aller(panier.length ? 'cart' : 'compte');
+      aller(panier.length ? 'cart' : 'moi');
       compterNonLus();
+      verifierColisPrets();
     }).catch(function (e) {
       const apres = noterEchec(tel);
       const bloque = blocageRestant(tel);
@@ -1663,6 +2477,7 @@ document.addEventListener('click', function (ev) {
 
     const existante = panier.filter(function (l) { return l.variante === v.id; })[0];
     if (existante) {
+      existante.coche = true;
       if (existante.quantite < v.stock) existante.quantite++;
     } else {
       panier.push({
@@ -1670,7 +2485,7 @@ document.addEventListener('click', function (ev) {
         prix: prixDe(p, v), nom: p.nom, categorie: p.categorie,
         boutique: p.boutique ? p.boutique.nom : '', boutiqueId: p.boutique ? p.boutique.id : '',
         boutiqueCommune: p.boutique ? p.boutique.commune : '',
-        photo: photo(p), stock: v.stock
+        photo: photo(p), stock: v.stock, coche: true
       });
     }
     sauverPanier();
@@ -1679,7 +2494,7 @@ document.addEventListener('click', function (ev) {
     return;
   }
 
-  const n = cible.closest ? cible.closest('[data-prod],[data-shop],[data-cat],[data-go],[data-pick],[data-var],[data-inc],[data-dec],[data-order],[data-recode]') : null;
+  const n = cible.closest ? cible.closest('[data-prod],[data-shop],[data-cat],[data-go],[data-pick],[data-var],[data-axe],[data-inc],[data-dec],[data-order],[data-recode]') : null;
   if (!n) return;
 
   if (n.hasAttribute('data-recode')) {
@@ -1692,7 +2507,7 @@ document.addEventListener('click', function (ev) {
     API.regenererCodeColis(idColis, ref).then(function () {
       if (z) z.innerHTML = '<div class="warnbox">' + esc(t('newCodeDone')) + '</div>';
       cache.commandes = [];     // le colis a changé, on relit
-      rendreCommande();
+      if (vue === 'code') rendreCode(); else rendreCommande();
     }).catch(function (e) {
       if (z) z.innerHTML = '<div class="erreur">' + esc(e.message) + '</div>';
     }).then(function () { n.disabled = false; });
@@ -1712,7 +2527,8 @@ document.addEventListener('click', function (ev) {
   if (n.hasAttribute('data-shop')) { boutiqueCourante = n.getAttribute('data-shop'); aller('shop'); return; }
   if (n.hasAttribute('data-go')) { aller(n.getAttribute('data-go')); return; }
   if (n.hasAttribute('data-cat')) {
-    cat = n.getAttribute('data-cat');
+    const c = n.getAttribute('data-cat');
+    cat = (c === cat && c !== 'all') ? 'all' : c;
     rendreRail();
     chargerCatalogue().then(function () { rendreAccueil(); majBandeau(); });
     return;
@@ -1727,7 +2543,7 @@ document.addEventListener('click', function (ev) {
     const btn = el('addBtn');
     if (btn) {
       btn.disabled = !v;
-      btn.textContent = v ? t('add') : t('pickAll');
+      btn.textContent = v ? t('add') : t('unavailable');
     }
     majPrixAffiche();
     return;
@@ -1815,8 +2631,28 @@ async function assurerLib() {
     return;
   }
 
+  appliquerTheme();
+  // Liens partagés : ?p=<article> ou ?b=<boutique>.
+  const liens = new URLSearchParams(location.search);
+  const lienP = liens.get('p'), lienB = liens.get('b');
+  try { history.replaceState({ v: 'home', i: 0 }, '', lienP || lienB ? location.pathname : undefined); } catch (e) {}
   majCompteur();
   appliquerLangue();
+
+  // Le plein écran se ferme aussi d'un glissement du doigt.
+  (function () {
+    let x0 = null;
+    const vis = el('visionneuse');
+    vis.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    vis.addEventListener('touchend', function (e) {
+      if (x0 === null || galPhotos.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) < 50) return;
+      galIndex = (galIndex + (dx < 0 ? 1 : -1) + galPhotos.length) % galPhotos.length;
+      rendreVisionneuse();
+    }, { passive: true });
+  })();
 
   const libOk = await assurerLib();
   if (!libOk) horsLigne = true;
@@ -1831,6 +2667,16 @@ async function assurerLib() {
   await chargerCatalogue();
   appliquerLangue();
   compterNonLus();
+  verifierColisPrets();
+
+  if (lienP) {
+    API.produit(lienP).then(function (p) { prodCourant = p; aller('product'); }).catch(function () {});
+  } else if (lienB) {
+    boutiqueCourante = lienB;
+    aller('shop');
+  } else if (retour !== 'signup' && lirePref('bienvenue', '') !== '1' && pointsTries().length) {
+    ouvrirBienvenue();
+  }
 
   if (retour === 'signup') {
     venantDeConfirmer = true;
