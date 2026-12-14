@@ -665,6 +665,16 @@ const API = (function () {
     });
   }
 
+  // Les articles retrouvés par la recherche photo, quelle que soit la
+  // catégorie ouverte. Mêmes règles que le catalogue.
+  async function produitsParIds(ids) {
+    if (!ids || !ids.length) return [];
+    const { data, error } = await sb().from('produits').select(CHAMPS_PRODUIT)
+      .in('id', ids).eq('statut', 'publie').eq('boutique.statut', 'verifiee');
+    if (error) throw error;
+    return data || [];
+  }
+
   async function produit(id) {
     const { data, error } = await sb().from('produits')
       .select(CHAMPS_PRODUIT).eq('id', id).single();
@@ -838,7 +848,7 @@ const API = (function () {
     categories: categories, pointsRetrait: pointsRetrait, parametres: parametres,
     tarifs: tarifs, calculerFrais: calculerFrais, colisDuPanier: colisDuPanier,
     produits: produits, produit: produit, boutiques: boutiques, photoUrl: photoUrl,
-    prixVariante: prixVariante, fourchette: fourchette, medias: medias,
+    prixVariante: prixVariante, fourchette: fourchette, medias: medias, produitsParIds: produitsParIds,
     creerCommande: creerCommande, codeLocal: codeLocal,
     mesCommandes: mesCommandes, commande: commande,
     mesMessages: mesMessages, marquerMessagesLus: marquerMessagesLus,

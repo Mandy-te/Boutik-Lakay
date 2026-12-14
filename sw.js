@@ -17,15 +17,17 @@
 // À incrémenter à chaque mise en ligne : c'est ce numéro qui purge
 // l'ancien cache. Sans ça, un correctif reste invisible sur les
 // téléphones qui ont déjà ouvert l'app une fois.
-const VERSION = 'km-v8.1.0';
+const VERSION = 'km-v8.2.0';
 
-// Le studio photo pèse ~15 Mo (modèle de détourage + moteur de calcul).
+// Le studio photo et la recherche par photo pèsent plusieurs Mo
+// (modèles + moteur de calcul).
 // Il vit dans son propre cache, que les mises en ligne NE purgent PAS :
 // un vendeur ne doit le payer en data qu'une seule fois. À changer
 // seulement si le modèle ou la version du moteur change.
 const LOURDS = 'km-studio-1';
 function estLourd(url) {
-  return url.pathname === '/studio/u2netp.onnx' || url.pathname.indexOf('onnxruntime-web') !== -1;
+  return url.pathname === '/studio/u2netp.onnx' || url.pathname.indexOf('/vision/') === 0 ||
+    url.pathname.indexOf('onnxruntime-web') !== -1;
 }
 
 // Adresses ancrees a la racine : les pages sont servies sans extension,
@@ -39,6 +41,7 @@ const SQUELETTE = [
   '/api.js',
   '/haiti.js',
   '/app.js',
+  '/vision.js',
   '/pied.css',
   // Les deux textes legaux font partie du squelette : quelqu'un doit
   // pouvoir relire ce qu'il a accepte, meme sans reseau.

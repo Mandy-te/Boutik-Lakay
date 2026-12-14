@@ -528,8 +528,11 @@ const OPS = (function () {
       produit: produitId, chemin: chemin, type: est,
       mime: fichier.type || null,
       ordre: count || 0, pris_par_agent: !!prisParAgent
-    }).select().single();
+    }).select('id, produit, chemin, ordre, type, mime, pris_par_agent').single();
     if (error) throw error;
+    // La recherche par photo doit connaître cette photo. Calculé après
+    // coup, sans faire attendre l'envoi : voir vision.js.
+    if (est === 'image' && window.VISION) VISION.indexerPlusTard(data.id, fichier);
     return data;
   }
 

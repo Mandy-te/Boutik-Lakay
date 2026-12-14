@@ -1284,8 +1284,65 @@ async function rendreTableau() {
     '<p class="note">La dette envers les vendeurs est le chiffre à surveiller : ' +
       'en phase pilote Flashipping encaisse au comptoir et doit reverser. ' +
       'C\u2019est la somme la plus facile à oublier et la plus rapide à ' +
-      'détruire une relation.</p>';
+      'détruire une relation.</p>' +
+    '<div class="bloc" id="blocVision" hidden></div>';
+  majBlocVision();
 }
+
+/* ---------- Recherche par photo : rattrapage --------------
+   Les photos envoyées depuis la mise en route de la recherche par
+   photo sont indexées à l'envoi. Celles d'avant, ou celles dont le
+   calcul a raté sur un vieux téléphone, se rattrapent ici. */
+
+let indexationEnCours = false;
+
+async function majBlocVision() {
+  const b = el('blocVision');
+  if (!b || !window.VISION) return;
+  let liste;
+  try { liste = await VISION.aIndexer(); } catch (e) { return; }
+  const titre = '<div class="slabel" style="font-size:11px;font-weight:700;letter-spacing:.07em;' +
+    'text-transform:uppercase;color:var(--ink-soft)">Recherche par photo</div>';
+  b.hidden = false;
+  if (!liste.length) {
+    b.innerHTML = titre + '<div class="note">Toutes les photos d\u2019articles sont reconnues par la recherche par photo.</div>';
+    return;
+  }
+  b.style.borderColor = 'var(--hot)';
+  b.innerHTML = titre +
+    '<div style="font-family:var(--display);font-size:24px;letter-spacing:-.02em">' + liste.length +
+      (liste.length >= 200 ? '+' : '') + '</div>' +
+    '<div class="note">photo' + (liste.length > 1 ? 's' : '') + ' que la recherche par photo ne connaît pas encore. ' +
+      'Un acheteur qui cherche cet article en photo ne le trouvera pas.</div>' +
+    '<button class="ghost" id="indexerPhotos" style="margin-top:10px"' + (indexationEnCours ? ' disabled' : '') + '>' +
+      (indexationEnCours ? 'Indexation…' : 'Les indexer maintenant') + '</button>' +
+    '<div class="note" id="indexerNote">Le calcul se fait sur cet appareil : quelques Mo à télécharger ' +
+      'la première fois, puis une seconde par photo. Garde la page ouverte.</div>';
+}
+
+document.addEventListener('click', async function (ev) {
+  const b = ev.target.closest ? ev.target.closest('#indexerPhotos') : null;
+  if (!b || indexationEnCours) return;
+  indexationEnCours = true;
+  b.disabled = true;
+  b.textContent = 'Préparation…';
+  try {
+    const r = await VISION.rattraper(function (faits, rates, total) {
+      const btn = el('indexerPhotos');
+      if (btn) btn.textContent = 'Indexation… ' + (faits + rates) + ' / ' + total;
+    });
+    indexationEnCours = false;
+    await majBlocVision();
+    const note = el('indexerNote');
+    if (note && r.rates) note.textContent = r.rates + ' photo(s) n\u2019ont pas pu être lues. Réessaie plus tard.';
+  } catch (e) {
+    indexationEnCours = false;
+    const note = el('indexerNote');
+    if (note) note.textContent = 'Indexation impossible : vérifie la connexion, puis réessaie.';
+    const btn = el('indexerPhotos');
+    if (btn) { btn.disabled = false; btn.textContent = 'Réessayer'; }
+  }
+});
 
 /* ---------- Règlements ------------------------------------ */
 

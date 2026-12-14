@@ -329,6 +329,23 @@ body[data-vue="order"] .pied,body[data-vue="done"] .pied,body[data-vue="lieu"] .
 .cherche{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 14px;height:48px}
 .cherche svg{width:20px;height:20px;color:#5B6070;flex:none}
 .cherche input{border:0;outline:none;background:transparent;font:inherit;font-size:15px;color:#14161C;flex:1;min-width:0;height:100%}
+.cherche{padding-right:5px}
+.chercheChamp{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:100%}
+/* Recherche par photo : l'appareil photo au bout de la barre, comme partout ailleurs */
+.scanBtn{flex:none;border:0;padding:0;width:40px;height:38px;border-radius:12px;background:var(--head);display:grid;place-items:center}
+.cherche .scanBtn svg{color:#fff;width:21px;height:21px}
+.scanHaut{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:22px;padding:12px;margin-top:14px}
+.scanImg{position:relative;width:88px;height:88px;border-radius:15px;overflow:hidden;flex:none;background:#E9E6DF}
+.scanImg img{width:100%;height:100%;object-fit:cover;display:block}
+.scanImg.balaye::after{content:"";position:absolute;left:0;right:0;top:8%;height:3px;background:var(--sun);box-shadow:0 0 14px 2px var(--sun);animation:balaye 1.3s ease-in-out infinite alternate}
+@keyframes balaye{from{top:6%}to{top:92%}}
+@media (prefers-reduced-motion:reduce){.scanImg.balaye::after{animation:none;top:50%}}
+.scanHaut .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.scanHaut .txt b{font-size:15px}.scanHaut .txt small{font-size:13px;color:var(--ink-soft);line-height:1.4}
+.scanHaut .refaire{flex:none;align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.scanHaut .refaire svg{width:16px;height:16px}
+.scanActions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.scanBoite{margin-top:14px}
 .frange{display:block;width:100%;height:22px}
 .tete .clocheBtn{border:0;background:var(--head2);color:#fff;width:44px;height:44px;border-radius:22px;padding:0}
 .tete .clocheBtn svg{width:21px;height:21px}
@@ -362,7 +379,7 @@ body[data-vue="order"] .pied,body[data-vue="done"] .pied,body[data-vue="lieu"] .
 .cat .vign img{width:100%;height:100%;object-fit:cover;display:block}
 .cat .vign svg{width:30px;height:30px}
 .cat[aria-pressed="true"] .vign{box-shadow:0 0 0 3px var(--brand)}
-.cat span:last-child{max-width:100%;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.cat span:last-child{max-width:100%;text-align:center;line-height:1.2;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .champ select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 13px;font:inherit;min-height:46px}
 .card{border:0;border-radius:20px}
 .cbody{padding:9px 12px 12px}
@@ -587,6 +604,7 @@ body[data-vue="product"]>nav,body[data-vue="cart"]>nav{display:none}
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 9.5A1.5 1.5 0 0 1 4.5 8h2.6l1.6-2.4A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.3.6L16.9 8h2.6A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -612,7 +630,7 @@ body[data-vue="product"]>nav,body[data-vue="cart"]>nav{display:none}
         <svg><use href="#i-bell"/></svg><span class="pastille" id="nonLus" hidden>0</span>
       </button>
     </div>
-    <div class="wrap"><label class="cherche"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off"></label></div>
+    <div class="wrap"><div class="cherche"><label class="chercheChamp"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off"></label><button type="button" class="scanBtn" id="scanBtn"><svg aria-hidden="true"><use href="#i-camera"/></svg></button></div><input type="file" id="scanFichier" accept="image/*" hidden></div>
   </div>
   <svg class="frange" aria-hidden="true"><rect width="100%" height="22" fill="url(#auvent)"/></svg>
 </header>
@@ -693,6 +711,7 @@ body[data-vue="product"]>nav,body[data-vue="cart"]>nav{display:none}
   <section id="view-moi" hidden><div id="moiCorps"></div></section>
   <section id="view-params" class="wrap" hidden><div id="paramsCorps"></div></section>
   <section id="view-lieu" class="wrap" hidden><div id="lieuCorps"></div></section>
+  <section id="view-photo" class="wrap" hidden><div id="photoCorps"></div></section>
 </main>
 
 <div class="actionbar" id="actionbar" hidden><div class="wrap" id="actionCorps"></div></div>
@@ -726,6 +745,7 @@ body[data-vue="product"]>nav,body[data-vue="cart"]>nav{display:none}
 <script src="/haiti.js"></script>
 <script src="/payments.js"></script>
 <script src="/api.js"></script>
+<script src="/vision.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

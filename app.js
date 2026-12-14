@@ -115,6 +115,20 @@ const T = {
     emailWhy:'Pour être prévenu dès que votre colis est disponible au comptoir.',
     videoData:'La vidéo ne se télécharge que si vous appuyez sur lecture.',
     navCode:'Mon code', navMe:'Moi', me:'Moi', settings:'Paramètres',
+    scanAria:'Chercher avec une photo', photoT:'Recherche par photo', scanYour:'Votre photo',
+    scanBusy:'On cherche au marché…', scanRedo:'Autre photo',
+    scanFirst:'Première fois : l’outil de reconnaissance se télécharge (quelques Mo), une seule fois.',
+    scanTip:'Le mieux : un seul article, bien éclairé, qui remplit la photo.',
+    scanStrong:'Ça ressemble beaucoup', scanNear:'Ça s’en rapproche',
+    scanNone:'Pas de correspondance sûre.',
+    scanNoneSub:'Voici ce qui s’en rapproche le plus au marché. Vous pouvez aussi chercher avec des mots.',
+    scanEmpty:'Aucun article ne ressemble à cette photo pour l’instant.',
+    scanWords:'Chercher avec des mots', scanRetry:'Réessayer', scanGo:'Continuer',
+    scanErr:'La recherche par photo n’a pas marché. Vérifiez la connexion, puis réessayez.',
+    scanOffline:'Pas de connexion : la recherche par photo a besoin d’Internet.',
+    scanEco:'Économie de données : la recherche par photo télécharge quelques Mo la première fois, puis plus rien.',
+    scanIntro:'Prenez en photo un article, ou choisissez une capture d’écran : on vous montre ce qui y ressemble au marché.',
+    scanPick:'Prendre ou choisir une photo',
     pickupAt:'Je retire mes colis à', choosePickup:'Choisir mon comptoir ▾',
     whereT:'Où recevoir mes colis', whereNote:'Le comptoir choisi est proposé à chaque commande.',
     deliverySoon:'Livraison à une adresse : bientôt.',
@@ -255,6 +269,20 @@ const T = {
     emailWhy:'Pou nou avèti w lè kolis ou disponib nan kontwa a.',
     videoData:'Videyo a ap chaje sèlman si w peze bouton lekti a.',
     navCode:'Kòd mwen', navMe:'Mwen', me:'Mwen', settings:'Paramèt',
+    scanAria:'Chèche ak yon foto', photoT:'Chèche ak foto', scanYour:'Foto ou',
+    scanBusy:'N ap chèche nan mache a…', scanRedo:'Lòt foto',
+    scanFirst:'Premye fwa : zouti rekonesans lan ap telechaje (kèk Mo), yon sèl fwa.',
+    scanTip:'Pi bon an : yon sèl atik, byen klere, ki ranpli foto a.',
+    scanStrong:'Sa sanble anpil', scanNear:'Sa pa twò lwen',
+    scanNone:'Nou pa fin sèten.',
+    scanNoneSub:'Men sa ki pi pre l nan mache a. Ou ka chèche ak mo tou.',
+    scanEmpty:'Pa gen atik ki sanble ak foto sa a pou kounye a.',
+    scanWords:'Chèche ak mo', scanRetry:'Eseye ankò', scanGo:'Kontinye',
+    scanErr:'Rechèch ak foto a pa mache. Tcheke koneksyon an, epi eseye ankò.',
+    scanOffline:'Pa gen koneksyon : rechèch ak foto bezwen entènèt.',
+    scanEco:'Ekonomi done : rechèch ak foto a ap telechaje kèk Mo premye fwa a, apre sa anyen ankò.',
+    scanIntro:'Pran yon atik an foto, oswa chwazi yon kaptur ekran : n ap montre w sa ki sanble l nan mache a.',
+    scanPick:'Pran oswa chwazi yon foto',
     pickupAt:'M ap pran koli m nan', choosePickup:'Chwazi kontwa m ▾',
     whereT:'Ki kote pou m resevwa koli m', whereNote:'N ap pwopoze kontwa sa a chak fwa w ap kòmande.',
     deliverySoon:'Livrezon nan yon adrès : talè.',
@@ -306,6 +334,7 @@ try { panier = JSON.parse(localStorage.getItem('bl:panier') || '[]'); } catch (e
 let cache = { categories: [], points: [], tarifs: [], produits: [], boutiques: [],
   commandes: [], messages: [] };
 let prodCourant = null, boutiqueCourante = null, commandeCourante = null;
+let scan = null;          // recherche par photo en cours : { blob, url, etat, res, jeton }
 let pointChoisi = null;
 let depRetrait = null;    // département choisi pour le retrait
 let comRetrait = null;    // commune choisie pour le retrait
@@ -1949,23 +1978,138 @@ function ouvrirBienvenue() {
   document.body.style.overflow = 'hidden';
 }
 
+/* ---------- Recherche par photo --------------------------
+   L'acheteur photographie un article (ou choisit une capture
+   d'écran d'un statut WhatsApp) et voit ce qui y ressemble au
+   marché. Le calcul se fait sur son téléphone (vision.js) ; seule
+   l'empreinte, une suite de nombres, part vers la base. La photo,
+   elle, ne quitte jamais le téléphone.
+
+   Les deux seuils ont été réglés sur des photos d'essai : au-dessus
+   de FORT, c'était le bon article presque à chaque fois ; sous MIN,
+   ce n'était jamais lui. Entre les deux, « ça s'en rapproche ». */
+const SCAN_FORT = 0.83;
+const SCAN_MIN = 0.70;
+let scanJeton = 0;
+
+function lancerScan(fichier) {
+  if (!fichier) return;
+  if (scan && scan.url) { try { URL.revokeObjectURL(scan.url); } catch (e) {} }
+  scan = { blob: fichier, url: URL.createObjectURL(fichier), etat: 'calcul', res: null };
+  // Mode économie de données : on prévient avant le premier téléchargement.
+  if (eco && window.VISION && !VISION.dejaPret()) scan.etat = 'eco';
+  // Une nouvelle photo remplace la précédente dans l'historique : le
+  // bouton retour ramène à l'écran d'avant la recherche, pas à une
+  // ancienne recherche qu'on ne garde plus.
+  aller('photo');
+  if (scan.etat === 'calcul') executerScan();
+}
+
+async function executerScan() {
+  const s = scan, jeton = ++scanJeton;
+  if (!s) return;
+  if (!window.VISION || navigator.onLine === false) {
+    s.etat = navigator.onLine === false ? 'horsligne' : 'ko';
+    if (vue === 'photo') rendrePhoto();
+    return;
+  }
+  s.etat = 'calcul';
+  if (vue === 'photo') rendrePhoto();
+  try {
+    const trouves = (await VISION.chercher(s.blob, 24)).filter(function (r) { return r.ressemblance >= SCAN_MIN; });
+    const ids = trouves.map(function (r) { return r.produit; });
+    const connus = {};
+    cache.produits.forEach(function (p) { connus[p.id] = p; });
+    const manquants = ids.filter(function (id) { return !connus[id]; });
+    if (manquants.length) {
+      (await API.produitsParIds(manquants)).forEach(function (p) { connus[p.id] = p; });
+    }
+    if (jeton !== scanJeton) return;
+    s.res = trouves.filter(function (r) { return connus[r.produit]; })
+      .map(function (r) { return { p: connus[r.produit], s: r.ressemblance }; });
+    s.etat = 'ok';
+  } catch (e) {
+    if (window.console) console.warn('Recherche par photo :', e);
+    if (jeton !== scanJeton) return;
+    s.etat = navigator.onLine === false ? 'horsligne' : 'ko';
+  }
+  if (vue === 'photo') rendrePhoto();
+}
+
+function rendrePhoto() {
+  const z = el('photoCorps');
+  const choisir = '<button class="cta" data-scan>' + esc(t('scanPick')) + '</button>';
+  if (!scan) {
+    z.innerHTML = '<div class="scanBoite jaunebox"><svg aria-hidden="true"><use href="#i-camera"/></svg>' +
+      '<span>' + esc(t('scanIntro')) + '</span></div><div class="scanActions">' + choisir + '</div>';
+    return;
+  }
+  const calcul = scan.etat === 'calcul';
+  let sous = '';
+  if (calcul) sous = window.VISION && !VISION.dejaPret() ? t('scanFirst') : t('scanTip');
+  if (scan.etat === 'ok') sous = scan.res.length + ' ' + t('items');
+  let h = '<div class="scanHaut">' +
+    '<span class="scanImg' + (calcul ? ' balaye' : '') + '"><img src="' + esc(scan.url) + '" alt="' + esc(t('scanYour')) + '"></span>' +
+    '<span class="txt"><b>' + esc(calcul ? t('scanBusy') : t('scanYour')) + '</b>' +
+      (sous ? '<small>' + esc(sous) + '</small>' : '') + '</span>' +
+    (calcul ? '' : '<button class="refaire" data-scan><svg aria-hidden="true"><use href="#i-camera"/></svg>' +
+      esc(t('scanRedo')) + '</button>') +
+  '</div>';
+
+  if (scan.etat === 'eco') {
+    h += '<div class="scanBoite jaunebox"><svg aria-hidden="true"><use href="#i-globe"/></svg><span>' +
+      esc(t('scanEco')) + '</span></div><div class="scanActions">' +
+      '<button class="cta" id="scanGo">' + esc(t('scanGo')) + '</button>' +
+      '<button class="ghost" data-retour>' + esc(t('backA')) + '</button></div>';
+  }
+  if (scan.etat === 'ko' || scan.etat === 'horsligne') {
+    h += '<div class="erreur scanBoite">' + esc(t(scan.etat === 'ko' ? 'scanErr' : 'scanOffline')) + '</div>' +
+      '<div class="scanActions"><button class="cta" id="scanRetenter">' + esc(t('scanRetry')) + '</button></div>';
+  }
+  if (scan.etat === 'ok') {
+    const forts = scan.res.filter(function (r) { return r.s >= SCAN_FORT; });
+    const proches = scan.res.filter(function (r) { return r.s < SCAN_FORT; });
+    const mots = '<div class="scanActions"><button class="ghost" id="scanMots">' + esc(t('scanWords')) + '</button></div>';
+    if (!scan.res.length) {
+      h += '<div class="scanBoite jaunebox"><svg aria-hidden="true"><use href="#i-search"/></svg><span>' +
+        esc(t('scanEmpty')) + ' ' + esc(t('scanTip')) + '</span></div>' + mots;
+    } else {
+      if (!forts.length) {
+        h += '<div class="scanBoite jaunebox"><svg aria-hidden="true"><use href="#i-search"/></svg><span><b>' +
+          esc(t('scanNone')) + '</b> ' + esc(t('scanNoneSub')) + '</span></div>';
+      }
+      if (forts.length) {
+        h += '<div class="sechead"><h2>' + esc(t('scanStrong')) + '</h2></div>' +
+          '<div class="grid">' + forts.map(function (r) { return carte(r.p); }).join('') + '</div>';
+      }
+      if (proches.length) {
+        h += '<div class="sechead"><h2>' + esc(t('scanNear')) + '</h2></div>' +
+          '<div class="grid">' + proches.map(function (r) { return carte(r.p); }).join('') + '</div>';
+      }
+      if (!forts.length) h += mots;
+    }
+  }
+  z.innerHTML = h;
+}
+
 /* ---------- Navigation ------------------------------------
 
    Chaque changement d'écran pousse une entrée d'historique : le bouton
    retour d'Android ramène à l'écran d'avant au lieu de fermer l'app. */
 
 const VUES = ['home', 'shops', 'shop', 'product', 'cart', 'done', 'orders', 'order',
-  'compte', 'messages', 'code', 'moi', 'params', 'lieu'];
+  'compte', 'messages', 'code', 'moi', 'params', 'lieu', 'photo'];
 // L'onglet allumé en bas pour chaque écran.
 const ONGLET = { home: 'home', product: 'home', shops: 'shops', shop: 'shops', code: 'code', done: 'code',
-  cart: 'cart', moi: 'moi', orders: 'moi', order: 'moi', compte: 'moi', messages: 'moi', params: 'moi', lieu: 'moi' };
+  cart: 'cart', moi: 'moi', orders: 'moi', order: 'moi', compte: 'moi', messages: 'moi', params: 'moi', lieu: 'moi',
+  photo: 'home' };
 // Écrans qui ont leur propre en-tête (photo ou auvent) : pas de barre de titre.
 const SANS_BARRE = ['home', 'product', 'shop', 'moi'];
 
 function titreVue(v) {
   const m = { shops: 'shops', cart: 'cart', done: 'doneT', orders: 'orders',
     compte: invite ? 'myAccount' : 'myProfile', messages: 'messages', code: 'navCode',
-    params: 'settings', lieu: 'whereT' };
+    params: 'settings', lieu: 'whereT', photo: 'photoT' };
   if (v === 'order') {
     const o = (cache.commandes || []).filter(function (x) { return x.id === commandeCourante; })[0];
     return o ? o.reference : t('orders');
@@ -2008,6 +2152,7 @@ function aller(v, o) {
   if (v === 'code') rendreCode();
   if (v === 'moi') rendreMoi();
   if (v === 'params') rendreParams();
+  if (v === 'photo') rendrePhoto();
   if (v === 'lieu') rendreLieu();
   majBandeau();
   majEtatCompte();
@@ -2130,6 +2275,8 @@ function appliquerLangue() {
   document.documentElement.lang = lang === 'ht' ? 'ht' : 'fr';
   el('q').placeholder = t('search');
   el('q').setAttribute('aria-label', t('search'));
+  el('scanBtn').setAttribute('aria-label', t('scanAria'));
+  el('scanBtn').title = t('scanAria');
   el('retourBtn').setAttribute('aria-label', t('backA'));
   const map = { home: 'navHome', shops: 'navShops', code: 'navCode', cart: 'navCart', moi: 'navMe' };
   Object.keys(map).forEach(function (k) {
@@ -2516,7 +2663,8 @@ document.addEventListener('click', function (ev) {
   if (n.hasAttribute('data-order')) { commandeCourante = n.getAttribute('data-order'); aller('order'); return; }
   if (n.hasAttribute('data-prod')) {
     const id = n.getAttribute('data-prod');
-    prodCourant = cache.produits.filter(function (p) { return p.id === id; })[0] || null;
+    const connus = cache.produits.concat(scan && scan.res ? scan.res.map(function (r) { return r.p; }) : []);
+    prodCourant = connus.filter(function (p) { return p.id === id; })[0] || null;
     if (!prodCourant) {
       API.produit(id).then(function (p) { prodCourant = p; aller('product'); }).catch(function () {});
       return;
@@ -2576,6 +2724,24 @@ document.addEventListener('change', function (ev) {
   const c = ev.target;
   if (c.id === 'rDep') { depRetrait = c.value; comRetrait = null; pointChoisi = null; rendrePanier(); return; }
   if (c.id === 'rCom') { comRetrait = c.value; pointChoisi = null; rendrePanier(); return; }
+});
+
+el('scanBtn').addEventListener('click', function () { el('scanFichier').click(); });
+el('scanFichier').addEventListener('change', function (ev) {
+  const f = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (f && (!f.type || f.type.indexOf('image/') === 0)) lancerScan(f);
+});
+document.addEventListener('click', function (ev) {
+  const c = ev.target.closest ? ev.target.closest('[data-scan],#scanGo,#scanRetenter,#scanMots') : null;
+  if (!c) return;
+  if (c.hasAttribute('data-scan')) { el('scanFichier').click(); return; }
+  if (c.id === 'scanGo' || c.id === 'scanRetenter') { executerScan(); return; }
+  if (c.id === 'scanMots') {
+    aller('home');
+    window.scrollTo(0, 0);
+    el('q').focus();
+  }
 });
 
 el('q').addEventListener('input', function (ev) {
