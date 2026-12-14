@@ -1985,11 +1985,17 @@ function ouvrirBienvenue() {
    l'empreinte, une suite de nombres, part vers la base. La photo,
    elle, ne quitte jamais le téléphone.
 
-   Les deux seuils ont été réglés sur des photos d'essai : au-dessus
-   de FORT, c'était le bon article presque à chaque fois ; sous MIN,
-   ce n'était jamais lui. Entre les deux, « ça s'en rapproche ». */
+   Réglage, sur des photos d'essai puis sur le vrai catalogue :
+   - au-dessus de FORT, c'était le bon article presque à chaque fois ;
+   - deux photos de produits SANS rapport se ressemblent déjà autour
+     de 0,75 pour ce modèle (bouteille de Kremas contre T-shirt : 0,764).
+     Sous MIN, on ne montre donc rien : un T-shirt proposé pour une
+     photo de bouteille fait passer l'app pour bête ;
+   - quand un article ressemble beaucoup, les autres ne s'affichent
+     que s'ils sont presque aussi proches que lui (ECART). */
 const SCAN_FORT = 0.83;
-const SCAN_MIN = 0.70;
+const SCAN_MIN = 0.78;
+const SCAN_ECART = 0.06;
 let scanJeton = 0;
 
 function lancerScan(fichier) {
@@ -2067,8 +2073,11 @@ function rendrePhoto() {
       '<div class="scanActions"><button class="cta" id="scanRetenter">' + esc(t('scanRetry')) + '</button></div>';
   }
   if (scan.etat === 'ok') {
+    const meilleur = scan.res.length ? scan.res[0].s : 0;
     const forts = scan.res.filter(function (r) { return r.s >= SCAN_FORT; });
-    const proches = scan.res.filter(function (r) { return r.s < SCAN_FORT; });
+    const proches = scan.res.filter(function (r) {
+      return r.s < SCAN_FORT && (!forts.length || r.s >= meilleur - SCAN_ECART);
+    });
     const mots = '<div class="scanActions"><button class="ghost" id="scanMots">' + esc(t('scanWords')) + '</button></div>';
     if (!scan.res.length) {
       h += '<div class="scanBoite jaunebox"><svg aria-hidden="true"><use href="#i-search"/></svg><span>' +
